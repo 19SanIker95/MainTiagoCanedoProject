@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiago Canedo</title>
+<meta name="description" content="Tiago Canedo, IT support, middleware operations and cybersecurity. CV in Portuguese, English and German.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal page, confident and calm, an operator's console at night
+   IDEA a transfer monitor: a career drawn as transfer lanes on a true time scale, a packet still moving on the live job
+   PICTURE full-width timeline of jobs, studies and certificates, 2015 to today
+   COLOUR plum-black ground, white ink, rose for work, dusk for study
+   TYPE Inter Tight 300 very large + Inter
+   LAYOUT name and photo across the top, timeline full width beneath; phone stacks name, photo, timeline */
+:root{color-scheme:dark;--bg:#1a0f1f;--bg2:#24152b;--panel:#2c1b33;--line:#4a3552;--ink:#fff;--mute:#c9b8d4;--rose:#ff8fa3;--dusk:#8f7aa8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--rose)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px);font-weight:300;text-wrap:balance}
+h3{font-size:20px;font-weight:600}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:10px max(5vw,16px);max-width:none}
+.mark{font:600 18px "Inter Tight",sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px}
+.links a{color:var(--mute);text-decoration:none;font-size:15px;padding:8px 0}
+.links a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{font:600 14px Inter,sans-serif;background:none;border:0;color:var(--mute);min-width:44px;min-height:36px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--rose);color:#1a0f1f}
+.lang button:hover:not([aria-pressed=true]){color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end}
+.name{font-size:clamp(56px,10vw,132px);font-weight:300;letter-spacing:-.04em;line-height:.95}
+.role{font-size:clamp(19px,2vw,24px);color:var(--mute);margin:18px 0 0;max-width:34em}
+.tags{display:flex;flex-wrap:wrap;gap:4px 0;max-width:44em}
+.tags span{white-space:nowrap}
+.tags span:not(:last-child)::after{content:"|";color:var(--rose);margin:0 .55em}
+.tags span:first-child{color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
+.facts li,.chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mute);white-space:nowrap}
+.facts a{color:var(--ink);text-decoration:none}
+.photo{width:clamp(150px,18vw,220px);aspect-ratio:1;border-radius:50%;overflow:hidden;position:relative;background:var(--panel);box-shadow:0 0 0 6px var(--bg),0 0 0 7px var(--rose)}
+.photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);margin-top:14px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 4px color-mix(in srgb,var(--rose) 25%,transparent)}
+/* timeline */
+.tl{margin-top:clamp(32px,4vw,56px);background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,28px)}
+.tlhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-bottom:14px;font-size:14px;color:var(--mute)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px}
+.key span::before{content:"";display:inline-block;width:14px;height:8px;border-radius:4px;margin-right:7px;vertical-align:1px;background:var(--c)}
+.grp{font-size:13px;color:var(--mute);margin:14px 0 4px;padding-left:var(--lw)}
+.tl{--lw:clamp(110px,22%,230px)}
+.row{display:grid;grid-template-columns:var(--lw) minmax(0,1fr);align-items:center;min-height:34px}
+.row .lbl{font-size:14px;padding-right:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{position:relative;height:34px}
+.gl{position:absolute;top:0;bottom:0;width:0;border-left:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.bar{position:absolute;top:8px;height:18px;border-radius:9px;background:var(--c);overflow:hidden}
+.bar.now{border-radius:9px 2px 2px 9px}
+.pk{position:absolute;top:5px;width:8px;height:8px;border-radius:50%;background:#1a0f1f;animation:pk 3.2s linear infinite}
+@keyframes pk{from{left:-8px}to{left:100%}}
+.cert{position:absolute;width:14px;height:14px;margin-left:-7px;border-radius:3px;transform:rotate(45deg);background:#fff;border:2px solid var(--bg2)}
+.axis{display:grid;grid-template-columns:var(--lw) minmax(0,1fr);margin-top:6px}
+.ticks{position:relative;height:20px;font-size:13px;color:var(--mute)}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.nowl{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed var(--rose)}
+/* sections */
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px 48px;align-items:end;margin-bottom:clamp(24px,3vw,40px)}
+.sec-h p{margin:0;color:var(--mute);max-width:60ch}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 48px;padding:28px 0;border-top:1px solid var(--line)}
+.when{font:300 clamp(22px,2.4vw,30px)/1.15 "Inter Tight",sans-serif;color:var(--rose);white-space:normal}
+.when small{display:block;font:500 14px Inter,sans-serif;color:var(--mute);margin-top:8px}
+.job h3 span{display:block;font:400 16px Inter,sans-serif;color:var(--mute);margin-top:6px;letter-spacing:0}
+.job ul{margin:14px 0 0;padding-left:20px}
+.job li{margin:4px 0;max-width:68ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{color:var(--ink);background:var(--panel);border-color:transparent}
+.alt{background:var(--bg2)}
+.card .chip{background:var(--bg2);border:1px solid var(--line)}
+.edu{align-items:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.card{background:var(--panel);border-radius:16px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:8px}
+.card .yr{font:300 26px/1.1 "Inter Tight",sans-serif;color:var(--dusk)}
+.card p{margin:0;color:var(--mute)}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+.tk p{margin:10px 0 0;font-size:15px;color:var(--ink);opacity:.88}
+.tk .grp2{display:inline-block;margin-top:10px;font-size:13px;color:var(--rose)}
+.edu .card .chips{margin-top:8px}
+.edu .card .chip{background:var(--bg2);font-size:13px;padding:4px 11px}
+.edu .card .lede{color:var(--ink);opacity:.88}
+.projs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pj .chip{background:var(--bg2)}
+.pj{position:relative;border-radius:18px;padding:26px;min-height:220px;display:flex;flex-direction:column;gap:10px;background:var(--panel);overflow:hidden}
+.pj.next{background:none;border:1px dashed var(--line)}
+.pj h3{font-size:26px;font-weight:500}
+.pj p{margin:0;color:var(--mute);max-width:62ch}
+.pj.live{grid-column:1/-1;padding-bottom:120px}
+.pj.live .st{background:var(--rose);color:#1a0f1f}
+.pj .btn{align-self:flex-start;margin-top:6px;position:relative;z-index:1}
+.pj .chips{position:relative;z-index:1}
+.pj svg.fin{top:auto;right:0;left:0;bottom:0;width:100%;height:110px;opacity:1}
+.pj .st{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:13px;border-radius:999px;padding:4px 12px;background:var(--bg2);color:var(--ink)}
+.pj.live .st::before{content:"";width:8px;height:8px;border-radius:50%;background:#1a0f1f}
+.pj.wip .st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rose);animation:bl 1.6s ease-in-out infinite}
+@keyframes bl{50%{opacity:.25}}
+.pj svg{position:absolute;right:-24px;top:-24px;width:140px;height:140px;opacity:.45}
+.tk{position:relative;background:var(--panel);border-radius:14px;padding:18px 20px 18px 64px;min-height:96px}
+.tk::before{content:"";position:absolute;left:22px;top:24px;width:18px;height:18px;border-radius:4px;transform:rotate(45deg);background:var(--c,#fff)}
+.tk b{display:block;font-weight:600}
+.tk>span{color:var(--mute);font-size:15px}
+.tk .y{position:absolute;right:18px;top:16px;font-size:14px;color:var(--mute)}
+.tk b{padding-right:44px}
+.tk a{display:inline-block;margin-top:6px;font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.lv{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) auto;gap:12px;align-items:center;margin:12px 0}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--rose);border-radius:5px}
+.lv b{font-weight:500}.lv em{font-style:normal;color:var(--mute);font-size:14px;white-space:nowrap}
+.contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.cta{display:flex;flex-direction:column;gap:12px}
+.btn{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:12px 22px;border-radius:14px;background:var(--rose);color:#1a0f1f;text-decoration:none;font-weight:600}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn small{font-weight:400;opacity:.8;overflow-wrap:anywhere}
+footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:700px){.projs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.sec-h,.job,.contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.photo{order:-1;width:120px}.links{display:none}.tl{--lw:112px}.row .lbl{font-size:13px}.ticks span:nth-child(even){display:none}.tk{padding-left:56px}.tk::before{left:18px}}
+@media(prefers-reduced-motion:reduce){.pj.wip .st::before{animation:none}.pk{animation:none;left:auto;right:4px}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="mark" href="#top">Tiago Canedo</a>
+  <div class="links">
+    <a href="#exp" data-i="nExp">Experiência</a><a href="#proj" data-i="nProj">Projetos</a><a href="#edu" data-i="nEdu">Formação</a><a href="#cert" data-i="nCert">Certificados</a><a href="#skills" data-i="nSkills">Competências</a><a href="#contact" data-i="nContact">Contacto</a>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" id="l-pt" data-l="pt" aria-pressed="true">PT</button><button type="button" id="l-en" data-l="en" aria-pressed="false">EN</button><button type="button" id="l-de" data-l="de" aria-pressed="false">DE</button>
+  </div>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap">
+  <div class="hero">
+    <div>
+      <h1 class="name">Tiago<br>Canedo</h1>
+      <p class="role tags" id="tagline"></p>
+      <div class="status"><span class="dot"></span><span data-i="status">Atualmente na 7PRINCIPLES</span></div>
+      <ul class="facts">
+        <li data-i="loc">Esmoriz, Aveiro, Portugal</li>
+        <li data-i="lic">Carta de condução B1</li>
+        <li><a href="https://www.linkedin.com/in/tiago-canedo-4309731b4/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        <li><a href="https://github.com/19SanIker95" target="_blank" rel="noopener">GitHub ↗</a></li>
+        <li><a href="#contact" data-i="nContact">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="photo"><img src="photo.webp" alt="Tiago Canedo" width="360" height="360"></div>
+  </div>
+
+  <div class="tl" aria-label="Timeline">
+    <div class="tlhead"><span data-i="tlTitle">Percurso 2015 – hoje</span>
+      <span class="key"><span style="--c:var(--rose)" data-i="kWork">Trabalho</span><span style="--c:var(--dusk)" data-i="kEdu">Formação</span><span style="--c:#fff" data-i="kCert">Certificados e workshops</span></span></div>
+    <div id="tl"></div>
+  </div>
+</div></header>
+
+<section class="band" id="exp"><div class="wrap">
+  <div class="sec-h"><h2 data-i="nExp">Experiência</h2><p data-i="expIntro">Quatro anos em operações de TI: monitorização, gestão de incidentes segundo ITIL e transferências de dados críticas para clientes do setor financeiro.</p></div>
+  <div id="jobs"></div>
+</div></section>
+
+<section class="band alt" id="proj"><div class="wrap">
+  <div class="sec-h"><h2 data-i="nProj">Projetos</h2><p data-i="projIntro">Projetos de AI em curso e espaço para o que vem a seguir.</p></div>
+  <div class="projs" id="projList"></div>
+</div></section>
+
+<section class="band" id="edu"><div class="wrap">
+  <div class="sec-h"><h2 data-i="nEdu">Formação</h2><p data-i="eduIntro">Da engenharia de software à cibersegurança.</p></div>
+  <div class="edu" id="eduList"></div>
+</div></section>
+
+<section class="band alt" id="cert"><div class="wrap">
+  <div class="sec-h"><h2 data-i="nCert">Certificados e workshops</h2><p data-i="certIntro">Formação contínua em segurança ofensiva, cloud e proteção de dados.</p></div>
+  <div class="certs" id="certList"></div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+  <div class="sec-h"><h2 data-i="nSkills">Competências</h2><p></p></div>
+  <div class="cols">
+    <div class="card"><h3 data-i="hard">Competências técnicas</h3><div class="chips" id="hard"></div></div>
+    <div class="card"><h3 data-i="soft">Competências pessoais</h3><div class="chips" id="soft"></div>
+      <h3 data-i="hobbies" style="margin-top:14px">Interesses</h3><div class="chips" id="hob"></div></div>
+    <div class="card"><h3 data-i="langs">Línguas</h3><div id="langs"></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap contact">
+  <div><h2 data-i="cTitle">Vamos conversar</h2><p class="role" data-i="cText">Disponível para conversar sobre operações de TI, middleware e cibersegurança.</p></div>
+  <div class="cta">
+    <a class="btn" href="mailto:tiagomachadocanedo@gmail.com"><span data-i="email">Email</span><small>tiagomachadocanedo@gmail.com</small></a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/tiago-canedo-4309731b4/" target="_blank" rel="noopener"><span>LinkedIn</span><small>tiago-canedo-4309731b4 ↗</small></a>
+    <a class="btn ghost" href="https://github.com/19SanIker95" target="_blank" rel="noopener"><span>GitHub</span><small>19SanIker95 ↗</small></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Tiago Canedo</span><span>Esmoriz, Aveiro, Portugal</span></div></footer>
+
+<script>
+{
+const T={
+pt:{nExp:"Experiência",nEdu:"Formação",nCert:"Certificados e workshops",nSkills:"Competências",nContact:"Contacto",
+role:"Especialista técnico em suporte de TI, operações de middleware e transferência gerida de ficheiros, com foco em cibersegurança.",
+status:"Atualmente na 7PRINCIPLES",loc:"Esmoriz, Aveiro, Portugal",lic:"Carta de condução B1",tlTitle:"Percurso de 2015 até hoje",kWork:"Trabalho",kEdu:"Formação",kCert:"Certificados e workshops",
+expIntro:"Operações de TI desde 2020: monitorização, gestão de incidentes segundo ITIL e transferências de dados críticas para clientes do setor financeiro.",
+eduIntro:"Da engenharia de software ao mestrado em cibersegurança, com as unidades curriculares e módulos de cada curso.",certIntro:"O que aprendi em cada curso. Os percursos TryHackMe foram feitos no Cybersecurity Interest Group da 7PRINCIPLES.",nProj:"Projetos",projIntro:"Projetos feitos com AI, os que estão em curso e espaço para o que vem a seguir.",wip:"Em desenvolvimento",live:"Online",open:"Abrir a aplicação",next:"Em breve",units:"Unidades curriculares",mods:"Módulos",
+hard:"Competências técnicas",soft:"Competências pessoais",hobbies:"Interesses",langs:"Línguas",cTitle:"Vamos conversar",
+cText:"Disponível para conversar sobre operações de TI, middleware e cibersegurança.",email:"Email",present:"Presente",now:"hoje",
+ft:"Tempo inteiro",tools:"Ferramentas principais",verify:"Verificar credencial ↗",work:"Trabalho",study:"Formação",certs:"Certificados",
+mo:n=>n<12?n+(n==1?" mês":" meses"):(()=>{const y=Math.floor(n/12),m=n%12;return y+(y==1?" ano":" anos")+(m?" e "+m+(m==1?" mês":" meses"):"")})(),
+lv:{Native:"Nativo"},lang:{pt:"Português",en:"Inglês",es:"Espanhol"}},
+en:{nExp:"Experience",nEdu:"Education",nCert:"Certificates & workshops",nSkills:"Skills",nContact:"Contact",
+role:"Technical expert in IT support, middleware operations and managed file transfer, with a focus on cybersecurity.",
+status:"Currently at 7PRINCIPLES",loc:"Esmoriz, Aveiro, Portugal",lic:"Driving licence B1",tlTitle:"Path from 2015 to today",kWork:"Work",kEdu:"Education",kCert:"Certificates & workshops",
+expIntro:"IT operations since 2020: monitoring, ITIL incident management and business-critical data transfers for financial-sector clients.",
+eduIntro:"From software engineering to a master's in cybersecurity, with the subjects and modules of each course.",certIntro:"What each course covered. The TryHackMe paths were completed in the 7PRINCIPLES Cybersecurity Interest Group.",nProj:"Projects",projIntro:"Projects built with AI, those in progress, and room for what comes next.",wip:"In progress",live:"Live",open:"Open the app",next:"Coming soon",units:"Subjects",mods:"Modules",
+hard:"Hard skills",soft:"Soft skills",hobbies:"Interests",langs:"Languages",cTitle:"Let's talk",
+cText:"Happy to talk about IT operations, middleware and cybersecurity.",email:"Email",present:"Present",now:"today",
+ft:"Full time",tools:"Main tools",verify:"Verify credential ↗",work:"Work",study:"Education",certs:"Certificates",
+mo:n=>{const y=Math.floor(n/12),m=n%12,p=(k,w)=>k+" "+w+(k==1?"":"s");return y?p(y,"yr")+(m?" "+p(m,"mo"):""):p(m,"month")},
+lv:{Native:"Native"},lang:{pt:"Portuguese",en:"English",es:"Spanish"}},
+de:{nExp:"Berufserfahrung",nEdu:"Ausbildung",nCert:"Zertifikate & Workshops",nSkills:"Kompetenzen",nContact:"Kontakt",
+role:"Technischer Experte für IT-Support, Middleware-Betrieb und Managed File Transfer mit Schwerpunkt Cybersicherheit.",
+status:"Derzeit bei 7PRINCIPLES",loc:"Esmoriz, Aveiro, Portugal",lic:"Führerschein B1",tlTitle:"Werdegang von 2015 bis heute",kWork:"Beruf",kEdu:"Ausbildung",kCert:"Zertifikate & Workshops",
+expIntro:"IT-Betrieb seit 2020: Monitoring, Incident Management nach ITIL und geschäftskritische Datentransfers für Kunden aus dem Finanzsektor.",
+eduIntro:"Vom Software-Engineering-Studium zum Master in Cybersicherheit, mit den Fächern und Modulen jedes Kurses.",certIntro:"Was jeder Kurs vermittelt hat. Die TryHackMe-Lernpfade wurden in der Cybersecurity Interest Group von 7PRINCIPLES absolviert.",nProj:"Projekte",projIntro:"Mit KI gebaute Projekte, laufende Arbeiten und Platz für das, was als Nächstes kommt.",wip:"In Arbeit",live:"Online",open:"App öffnen",next:"Demnächst",units:"Fächer",mods:"Module",
+hard:"Fachkompetenzen",soft:"Soziale Kompetenzen",hobbies:"Interessen",langs:"Sprachen",cTitle:"Lassen Sie uns sprechen",
+cText:"Gerne im Austausch über IT-Betrieb, Middleware und Cybersicherheit.",email:"E-Mail",present:"Heute",now:"heute",
+ft:"Vollzeit",tools:"Wichtigste Tools",verify:"Nachweis prüfen ↗",work:"Beruf",study:"Ausbildung",certs:"Zertifikate",
+mo:n=>{const y=Math.floor(n/12),m=n%12;return y?y+(y==1?" Jahr":" Jahre")+(m?" "+m+(m==1?" Monat":" Monate"):""):m+(m==1?" Monat":" Monate")},
+lv:{Native:"Muttersprache"},lang:{pt:"Portugiesisch",en:"Englisch",es:"Spanisch"}}};
+
+const JOBS=[
+{co:"7PRINCIPLES",s:[2022,12],e:null,
+ t:{pt:"Serviços de middleware e operações de plataforma",en:"Middleware service and platform operations",de:"Middleware-Services und Plattformbetrieb"},
+ b:{pt:["Configuração, administração e monitorização de transferências de dados automatizadas com clientes do Mercedes-Benz Bank AG.","Resolução de erros em transferências.","Gestão de certificados.","Participação ativa na resolução de incidentes, implementação de transferências, escalamento e gestão segundo ITIL.","Membro do Cybersecurity Interest Group criado na 7PRINCIPLES para praticar diferentes áreas da cibersegurança, onde já foram concluídos vários percursos no TryHackMe."],
+    en:["Setup, administration and monitoring of automated data transfers with Mercedes-Benz Bank AG clients.","Troubleshooting of transfer errors.","Certificate management.","Active part in incident resolution, transfer implementation, escalation and management in line with ITIL.","Member of the Cybersecurity Interest Group set up at 7PRINCIPLES to practise different areas of cybersecurity, completing several TryHackMe paths along the way."],
+    de:["Einrichtung, Administration und Monitoring automatisierter Datentransfers mit Kunden der Mercedes-Benz Bank AG.","Fehleranalyse und -behebung bei Transfers.","Zertifikatsmanagement.","Aktive Mitarbeit bei Incident-Lösung, Implementierung von Transfers, Eskalation und Management nach ITIL.","Mitglied der bei 7PRINCIPLES gegründeten Cybersecurity Interest Group, die verschiedene Bereiche der Cybersicherheit praktisch trainiert und dabei mehrere TryHackMe-Lernpfade abgeschlossen hat."]},
+ tools:["Linux","SMAX","Confluence","Icinga","Axway Central Governance","Outlook","GoAnywhere","Globalscape EFT"]},
+{co:"Euronext",s:[2022,8],e:[2022,11],
+ t:{pt:"Analista de operações de serviço",en:"Service Operations Analyst",de:"Service Operations Analyst"},
+ b:{pt:["Monitorização de toda a infraestrutura Euronext numa equipa de suporte e operações de TI de nível 1/2.","Participação ativa na resolução, escalamento e gestão de incidentes segundo ITIL."],
+    en:["Monitoring all Euronext infrastructure in a level 1/2 IT support and operations team.","Active part in incident resolution, escalation and management in line with ITIL."],
+    de:["Monitoring der gesamten Euronext-Infrastruktur in einem IT-Support- und Betriebsteam (Level 1/2).","Aktive Mitarbeit bei Incident-Lösung, Eskalation und Management nach ITIL."]},
+ tools:["Linux","Jira","Confluence","Nagios / Nagstamon","LibreNMS","Outlook","Tidal Scheduler","AWS"]},
+{co:"London School of Design and Marketing",sh:"LSDM",s:[2021,8],e:[2022,8],
+ t:{pt:"Engenheiro de TI",en:"IT Engineer",de:"IT-Ingenieur"},
+ b:{pt:["Gestão e configuração do Campus Online (plataformas de e-learning) e do CRM (sistema de informação) interligado com o Campus."],
+    en:["Management and configuration of the Campus Online (e-learning platforms) and the CRM (information system) connected to it."],
+    de:["Verwaltung und Konfiguration des Campus Online (E-Learning-Plattformen) und des damit verbundenen CRM (Informationssystem)."]},tools:[]},
+{co:"Instituto Técnico de Inovação",sh:"ITI",s:[2020,10],e:[2022,12],
+ t:{pt:"Engenheiro de TI",en:"IT Engineer",de:"IT-Ingenieur"},
+ b:{pt:["Gestão e configuração das salas de conferência virtuais (Zoom e Microsoft Teams).","Gestão e configuração da plataforma de e-learning da escola."],
+    en:["Management and configuration of the virtual conference rooms (Zoom and Microsoft Teams).","Management and configuration of the school's e-learning platform."],
+    de:["Verwaltung und Konfiguration der virtuellen Konferenzräume (Zoom und Microsoft Teams).","Verwaltung und Konfiguration der E-Learning-Plattform der Schule."]},tools:["Zoom","Microsoft Teams"]}];
+
+const EDU=[
+{t:{pt:"Licenciatura em Engenharia Informática",en:"Degree in Software Engineering",de:"Studium Software Engineering (Licenciatura)"},o:"Universidade Lusófona do Porto",sh:"Lusófona",s:[2015,9],e:[2020,6],
+ d:{pt:"Base sólida em programação, sistemas, redes e engenharia de software, com projetos práticos ao longo do curso.",en:"A solid grounding in programming, systems, networks and software engineering, with hands-on projects throughout.",de:"Solide Grundlagen in Programmierung, Systemen, Netzwerken und Software Engineering, mit Praxisprojekten im gesamten Studium."},
+ k:{pt:["Fundamentos de Programação","Algoritmos e Estruturas de Dados","Bases de Dados","Redes de Computadores","Sistemas Operativos","Arquitetura de Computadores","Engenharia de Software","Análise e Desenho de Sistemas","Programação para a Web","Programação para Dispositivos Móveis","Programação de Sistemas Distribuídos","Sistemas de Informação","Segurança e Auditoria","Gestão de Projetos","Projeto I e II"],
+    en:["Programming Fundamentals","Algorithms and Data Structures","Databases","Computer Networks","Operating Systems","Computer Architecture","Software Engineering","Systems Analysis and Design","Web Programming","Mobile Programming","Distributed Systems Programming","Information Systems","Security and Auditing","Project Management","Project I and II"],
+    de:["Grundlagen der Programmierung","Algorithmen und Datenstrukturen","Datenbanken","Rechnernetze","Betriebssysteme","Rechnerarchitektur","Software Engineering","Systemanalyse und -entwurf","Webprogrammierung","Mobile Programmierung","Verteilte Systeme","Informationssysteme","Sicherheit und Audit","Projektmanagement","Projekt I und II"]}},
+{t:{pt:"Master Executive em Cibersegurança",en:"Executive Master in Cybersecurity",de:"Executive Master in Cybersicherheit"},o:"IMF Smart Education & Deloitte",sh:"Master IMF",s:[2022,3],e:[2024,7],
+ d:{pt:"Mestrado desenvolvido com a Deloitte, focado na prática de defesa e ataque, da ciberinteligência à análise forense.",en:"A master's developed with Deloitte, focused on hands-on defence and attack, from cyber intelligence to forensics.",de:"Ein mit Deloitte entwickelter Master mit Praxisfokus auf Verteidigung und Angriff, von Cyber Intelligence bis Forensik."},
+ k:{pt:["Ciberinteligência","Ethical Hacking","Desenvolvimento seguro","Tecnologias SIEM","Engenharia reversa","Segurança em smartphones","Análise forense","Tese de mestrado"],
+    en:["Cyber intelligence","Ethical hacking","Secure development","SIEM technologies","Reverse engineering","Smartphone security","Forensic analysis","Master's thesis"],
+    de:["Cyber Intelligence","Ethical Hacking","Sichere Softwareentwicklung","SIEM-Technologien","Reverse Engineering","Smartphone-Sicherheit","Forensische Analyse","Masterarbeit"]}},
+{t:{pt:"Curso de inglês",en:"English course",de:"Englischkurs"},o:"Wall Street English",sh:"Wall Street",s:[2020,5],e:[2022,5],
+ d:{pt:"Dois anos de inglês geral e profissional, até ao nível B2.",en:"Two years of general and business English, up to B2 level.",de:"Zwei Jahre allgemeines und berufliches Englisch bis Niveau B2."},
+ k:{pt:["Conversação","Inglês profissional","Escrita","Compreensão oral"],en:["Conversation","Business English","Writing","Listening"],de:["Konversation","Business English","Schreiben","Hörverstehen"]}}];
+
+const GRP={pt:"Cybersecurity Interest Group · 7PRINCIPLES",en:"Cybersecurity Interest Group · 7PRINCIPLES",de:"Cybersecurity Interest Group · 7PRINCIPLES"};
+const CERTS=[
+{n:"RGPD for companies",i:"Newschool",y:2021,c:"#fff",
+ d:{pt:"Princípios do RGPD, direitos dos titulares de dados, papel do DPO e obrigações de conformidade numa empresa.",en:"GDPR principles, data subject rights, the DPO's role and compliance duties for a company.",de:"DSGVO-Grundsätze, Betroffenenrechte, Rolle des Datenschutzbeauftragten und Compliance-Pflichten im Unternehmen."}},
+{n:"Denial of Service Attacks & Ethical Hacking",i:"Udemy",y:2021,c:"#fff",
+ d:{pt:"Como funcionam os ataques DoS e DDoS (SYN, UDP e HTTP flood), testes em laboratório e formas de mitigação.",en:"How DoS and DDoS attacks work (SYN, UDP and HTTP floods), lab testing and ways to mitigate them.",de:"Funktionsweise von DoS- und DDoS-Angriffen (SYN-, UDP- und HTTP-Flood), Tests im Labor und Abwehrmaßnahmen."}},
+{n:"Practical Ethical Hacking",i:"TCM Academy",y:2023,c:"#fff",
+ d:{pt:"Pentest completo: reconhecimento, Nmap e Nessus, exploração com Metasploit, ataques a Active Directory, pós-exploração, OWASP e relatórios.",en:"End-to-end pentesting: recon, Nmap and Nessus, Metasploit exploitation, Active Directory attacks, post-exploitation, OWASP and reporting.",de:"Pentesting von A bis Z: Recon, Nmap und Nessus, Exploits mit Metasploit, Active-Directory-Angriffe, Post-Exploitation, OWASP und Reporting."}},
+{n:"Azure Fundamentals (AZ-900)",i:"Microsoft Certified",y:2024,c:"var(--rose)",u:"https://learn.microsoft.com/api/credentials/share/pt-pt/TiagoCanedo-7664/3F393F3ED8F7BAF7?sharingId=3E296185CFBB8E46",
+ d:{pt:"Conceitos de cloud, arquitetura e serviços Azure (computação, rede, armazenamento, identidade) e gestão e governança.",en:"Cloud concepts, Azure architecture and services (compute, networking, storage, identity) and management and governance.",de:"Cloud-Konzepte, Azure-Architektur und -Dienste (Compute, Netzwerk, Speicher, Identität) sowie Verwaltung und Governance."}},
+{n:"Security Engineer",i:"TryHackMe",y:2024,c:"#fff",g:1,
+ d:{pt:"Ameaças e gestão de risco, segurança de redes e sistemas, segurança de software e resposta a incidentes.",en:"Threats and risk management, network and system security, software security and incident response.",de:"Bedrohungen und Risikomanagement, Netzwerk- und Systemsicherheit, Softwaresicherheit und Incident Response."}},
+{n:"Jr Penetration Tester",i:"TryHackMe",y:2025,c:"#fff",g:1,
+ d:{pt:"Metodologia de pentest, hacking web e Burp Suite, segurança de redes, pesquisa de vulnerabilidades, Metasploit e escalada de privilégios em Linux e Windows.",en:"Pentest methodology, web hacking and Burp Suite, network security, vulnerability research, Metasploit and Linux and Windows privilege escalation.",de:"Pentest-Methodik, Web-Hacking und Burp Suite, Netzwerksicherheit, Schwachstellenanalyse, Metasploit und Rechteausweitung unter Linux und Windows."}},
+{n:"Web Fundamentals",i:"TryHackMe",y:2025,c:"#fff",g:1,
+ d:{pt:"Como funciona a web (HTTP, DNS, cookies), vulnerabilidades OWASP Top 10 e testes de aplicações com Burp Suite.",en:"How the web works (HTTP, DNS, cookies), OWASP Top 10 vulnerabilities and application testing with Burp Suite.",de:"Wie das Web funktioniert (HTTP, DNS, Cookies), OWASP-Top-10-Schwachstellen und Anwendungstests mit Burp Suite."}}];
+
+const PROJ=[
+{st:"live",u:"https://19saniker95.github.io/contas/index.html",t:{pt:"Gestão de contas pessoais",en:"Personal finance manager",de:"Persönliche Finanzverwaltung"},
+ d:{pt:"Aplicação web para gerir as finanças pessoais, desenvolvida com a ajuda de AI (Claude): painel com património, receitas e despesas, evolução ao longo do tempo, contas e ETFs, faturas por categoria com alertas de aumento de preço, contas a pagar com lembretes, objetivos de poupança, tarefas, exportação CSV e cópias de segurança.",
+    en:"A web app to manage personal finances, built with the help of AI (Claude): a dashboard with net worth, income and expenses, wealth over time, accounts and ETFs, invoices by category with price-increase alerts, bills with reminders, savings goals, tasks, CSV export and backups.",
+    de:"Web-App zur Verwaltung der persönlichen Finanzen, mit Hilfe von KI (Claude) entwickelt: Dashboard mit Vermögen, Einnahmen und Ausgaben, Vermögensentwicklung, Konten und ETFs, Rechnungen nach Kategorie mit Preiserhöhungs-Warnungen, Zahlungen mit Erinnerungen, Sparziele, Aufgaben, CSV-Export und Backups."},
+ tags:["AI","Web app","GitHub Pages","CSV","Mobile"]},
+{st:"wip",t:{pt:"Outros projetos de AI",en:"More AI projects",de:"Weitere KI-Projekte"},
+ d:{pt:"Mais projetos com inteligência artificial em que estou a trabalhar neste momento.",en:"More artificial intelligence projects I am working on right now.",de:"Weitere KI-Projekte, an denen ich gerade arbeite."},tags:[]},
+{st:"next",t:{pt:"Próximos projetos",en:"Upcoming projects",de:"Kommende Projekte"},
+ d:{pt:"Espaço reservado para o que vem a seguir, em automação, cloud e cibersegurança.",en:"Room for what comes next, in automation, cloud and cybersecurity.",de:"Platz für das, was als Nächstes kommt: Automatisierung, Cloud und Cybersicherheit."},tags:[]}];
+const TAG=["Professional Technical Expert","MFT","Middleware","Monitoring","SysAdmin","IT Support","IT Consultant","Cybersecurity"];
+const HARD=["Linux","PHP","MySQL","Application support","Security architecture","Nmap","Axway CFT / Central Governance","Globalscape EFT","Certificate management","Data analysis","ITIL","AWS"];
+const SOFT={pt:["Empatia","Mente aberta","Adaptabilidade","Responsabilidade","Confiança","Pensamento crítico","Criatividade","Resolução de problemas"],
+en:["Empathy","Open-mindedness","Adaptability","Accountability","Confidence","Critical thinking","Creativity","Problem-solving"],
+de:["Empathie","Offenheit","Anpassungsfähigkeit","Verantwortungsbewusstsein","Selbstvertrauen","Kritisches Denken","Kreativität","Problemlösung"]};
+const HOB={pt:["Desporto","Viagens","Família"],en:["Sports","Travel","Family"],de:["Sport","Reisen","Familie"]};
+const LANGS=[["pt","Native",100],["en","B2",66],["es","A2",33]];
+
+const now=new Date(),NM=now.getFullYear()*12+now.getMonth();
+const M=a=>a?a[0]*12+a[1]-1:NM;
+const S0=2015*12+6,S1=NM+3,pc=m=>((m-S0)/(S1-S0)*100);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+
+function fmt(a,L){if(!a)return T[L].present;return new Intl.DateTimeFormat(L==="pt"?"pt-PT":L,{month:"short",year:"numeric"}).format(new Date(a[0],a[1]-1,1)).replace(".","")}
+function bar(s,e,c,live){const l=pc(M(s)),w=pc(M(e)+(e?1:0))-l;return `<div class="bar${live?" now":""}" style="left:${l}%;width:${w}%;--c:${c}">${live?'<i class="pk"></i>':""}</div>`}
+
+function render(L){
+  const t=T[L];
+  document.documentElement.lang=L;
+  document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(typeof t[k]==="string")el.textContent=t[k]});
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
+  let gl="";for(let y=2016;y*12<=S1;y++)gl+=`<span class="gl" style="left:${pc(y*12)}%"></span>`;
+  const tr="";
+  const nowL=gl+`<span class="nowl" style="left:${pc(NM)}%"></span>`;
+  const row=(lbl,inner,title)=>`<div class="row"><div class="lbl" title="${esc(title)}">${esc(lbl)}</div><div class="track">${nowL}${inner}</div></div>`;
+  let h=`<div class="grp">${t.work}</div>`;
+  h+=JOBS.map(j=>row(j.sh||j.co,bar(j.s,j.e,"var(--rose)",!j.e),`${j.co} · ${fmt(j.s,L)} – ${fmt(j.e,L)}`)).join("");
+  h+=`<div class="grp">${t.study}</div>`;
+  h+=EDU.map(e=>row(e.sh,bar(e.s,e.e,"var(--dusk)"),`${e.o} · ${fmt(e.s,L)} – ${fmt(e.e,L)}`)).join("");
+  const seen={};
+  h+=row(t.certs,CERTS.map(c=>{const k=seen[c.y]=(seen[c.y]||0)+1;return `<span class="cert" title="${esc(c.n+" · "+c.i+" · "+c.y)}" style="left:${pc(c.y*12+3+(k-1)*4)}%;top:10px;background:${c.c}"></span>`}).join(""),t.certs);
+  const ticks=[];for(let y=2016;y*12<=NM-5;y++)ticks.push(`<span style="left:${pc(y*12)}%">${y}</span>`);
+  ticks.push(`<span style="left:${pc(NM)}%;color:var(--rose);display:block">${t.now}</span>`);
+  h+=`<div class="axis"><div></div><div class="ticks">${ticks.join("")}</div></div>`;
+  $("tl").innerHTML=h;
+
+  $("jobs").innerHTML=JOBS.map(j=>`<article class="job"><div class="when">${esc(fmt(j.s,L))} –<br>${esc(fmt(j.e,L))}<small>${esc(t.mo(M(j.e)-M(j.s)+1))} · ${esc(t.ft)}</small></div>
+    <div><h3>${esc(j.t[L])}<span>${esc(j.co)}</span></h3><ul>${j.b[L].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    ${j.tools.length?`<div class="chips" aria-label="${esc(t.tools)}">${j.tools.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>`:""}</div></article>`).join("");
+
+  $("eduList").innerHTML=EDU.slice().sort((a,b)=>M(b.s)-M(a.s)).map(e=>`<div class="card"><div class="yr">${e.s[0]} – ${e.e[0]}</div><h3>${esc(e.t[L])}</h3><p>${esc(e.o)}</p><p style="font-size:14px">${esc(fmt(e.s,L))} – ${esc(fmt(e.e,L))}</p><p class="lede">${esc(e.d[L])}</p><div class="chips">${e.k[L].map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div></div>`).join("");
+
+  $("certList").innerHTML=CERTS.slice().reverse().map(c=>`<div class="tk" style="--c:${c.c}"><span class="y">${c.y}</span><b>${esc(c.n)}</b><span>${esc(c.i)}</span><p>${esc(c.d[L])}</p>${c.g?`<span class="grp2">${esc(GRP[L])}</span>`:""}${c.u?`<br><a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(t.verify)}</a>`:""}</div>`).join("");
+
+  const NET='<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="var(--rose)" stroke-width="1.2"><path d="M20 30L50 20L80 35L70 70L35 80L20 30M50 20L50 50L80 35M50 50L70 70M50 50L35 80M50 50L20 30"/></g><g fill="var(--rose)"><circle cx="20" cy="30" r="4"/><circle cx="50" cy="20" r="4"/><circle cx="80" cy="35" r="4"/><circle cx="70" cy="70" r="4"/><circle cx="35" cy="80" r="4"/><circle cx="50" cy="50" r="6"/></g></svg>';
+  const FIN='<svg class="fin" viewBox="0 0 200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80L25 70L50 74L75 58L100 62L125 44L150 40L175 24L200 14V90H0Z" fill="var(--rose)" opacity=".18"/><path d="M0 80L25 70L50 74L75 58L100 62L125 44L150 40L175 24L200 14" fill="none" stroke="var(--rose)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>';
+  $("projList").innerHTML=PROJ.map(p=>`<article class="pj ${p.st}"><span class="st">${esc(t[p.st])}</span><h3>${esc(p.t[L])}</h3><p>${esc(p.d[L])}</p>${p.tags.length?`<div class="chips">${p.tags.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>`:""}${p.u?`<a class="btn" href="${esc(p.u)}" target="_blank" rel="noopener"><span>${esc(t.open)}</span><small>↗</small></a>`:""}${p.st==="live"?FIN:p.st==="wip"?NET:""}</article>`).join("");
+  $("hard").innerHTML=HARD.map(x=>`<span class="chip">${esc(x)}</span>`).join("");
+  $("soft").innerHTML=SOFT[L].map(x=>`<span class="chip">${esc(x)}</span>`).join("");
+  $("hob").innerHTML=HOB[L].map(x=>`<span class="chip">${esc(x)}</span>`).join("");
+  $("langs").innerHTML=LANGS.map(([k,lv,p])=>`<div class="lv"><b>${esc(t.lang[k])}</b><div class="meter"><i style="width:${p}%"></i></div><em>${esc(t.lv[lv]||lv)}</em></div>`).join("");
+  try{localStorage.setItem("lang",L)}catch(e){}
+}
+
+let L0="pt";
+try{L0=localStorage.getItem("lang")||""}catch(e){L0=""}
+if(!T[L0]){const n=(navigator.language||"pt").slice(0,2).toLowerCase();L0=T[n]?n:"en"}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>render(b.dataset.l)));
+$("yr").textContent=now.getFullYear();
+$("tagline").innerHTML=TAG.map(x=>`<span>${esc(x)}</span>`).join("");
+render(L0);
+}
+</script>
+</body>
+</html>
