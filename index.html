@@ -84,6 +84,7 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:10
 .alt{background:var(--bg2)}
 .logo{flex:none;width:56px;height:56px;border-radius:14px;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
 .logo img{width:78%;height:78%;object-fit:contain}
+.logo.fb img,.lg-s.fb img{width:100%;height:100%;object-fit:cover}
 .logo.mono{background:var(--panel);color:var(--ink);font:600 14px "Inter Tight",sans-serif;letter-spacing:.02em}
 .jh,.eh{display:flex;align-items:center;gap:16px}
 .lg-s{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;background:#fff;margin-right:8px;vertical-align:-5px;overflow:hidden}
@@ -161,9 +162,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <ul class="facts">
         <li data-i="loc">Esmoriz, Aveiro, Portugal</li>
         <li data-i="lic">Carta de condução B1</li>
-        <li><a href="https://www.linkedin.com/in/tiago-canedo-4309731b4/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-        <li><a href="https://github.com/19SanIker95" target="_blank" rel="noopener">GitHub ↗</a></li>
-        <li><a href="#contact" data-i="nContact">Contacto</a></li>
       </ul>
     </div>
     <div class="photo"><img src="photo.webp" alt="Tiago Canedo" width="360" height="360"></div>
@@ -253,7 +251,7 @@ lv:{Native:"Muttersprache"},lang:{pt:"Portugiesisch",en:"Englisch",es:"Spanisch"
 
 const JOBS=[
 {co:"7PRINCIPLES",lg:"logos/7p.webp",s:[2022,12],e:null,
- t:{pt:"Serviços de middleware e operações de plataforma",en:"Middleware service and platform operations",de:"Middleware-Services und Plattformbetrieb"},
+ t:{pt:"Serviços de middleware e operações de plataforma",en:"Middleware Service and Platform Operations",de:"Middleware-Services und Plattformbetrieb"},
  b:{pt:["Configuração, administração e monitorização de transferências de dados automatizadas com clientes do Mercedes-Benz Bank AG.","Resolução de erros em transferências.","Gestão de certificados.","Participação ativa na resolução de incidentes, implementação de transferências, escalamento e gestão segundo ITIL.","Membro do Cybersecurity Interest Group criado na 7PRINCIPLES para praticar diferentes áreas da cibersegurança, onde já foram concluídos vários percursos no TryHackMe."],
     en:["Setup, administration and monitoring of automated data transfers with Mercedes-Benz Bank AG clients.","Troubleshooting of transfer errors.","Certificate management.","Active part in incident resolution, transfer implementation, escalation and management in line with ITIL.","Member of the Cybersecurity Interest Group set up at 7PRINCIPLES to practise different areas of cybersecurity, completing several TryHackMe paths along the way."],
     de:["Einrichtung, Administration und Monitoring automatisierter Datentransfers mit Kunden der Mercedes-Benz Bank AG.","Fehleranalyse und -behebung bei Transfers.","Zertifikatsmanagement.","Aktive Mitarbeit bei Incident-Lösung, Implementierung von Transfers, Eskalation und Management nach ITIL.","Mitglied der bei 7PRINCIPLES gegründeten Cybersecurity Interest Group, die verschiedene Bereiche der Cybersicherheit praktisch trainiert und dabei mehrere TryHackMe-Lernpfade abgeschlossen hat."]},
@@ -264,12 +262,12 @@ const JOBS=[
     en:["Monitoring all Euronext infrastructure in a level 1/2 IT support and operations team.","Active part in incident resolution, escalation and management in line with ITIL."],
     de:["Monitoring der gesamten Euronext-Infrastruktur in einem IT-Support- und Betriebsteam (Level 1/2).","Aktive Mitarbeit bei Incident-Lösung, Eskalation und Management nach ITIL."]},
  tools:["Linux","Jira","Confluence","Nagios / Nagstamon","LibreNMS","Outlook","Tidal Scheduler","AWS"]},
-{co:"London School of Design and Marketing",sh:"LSDM",mono:"LSDM",s:[2021,8],e:[2022,8],
+{co:"London School of Design and Marketing",sh:"LSDM",lg:"logos/lsdm.webp",fb:1,s:[2021,8],e:[2022,8],
  t:{pt:"Engenheiro de TI",en:"IT Engineer",de:"IT-Ingenieur"},
  b:{pt:["Gestão e configuração do Campus Online (plataformas de e-learning) e do CRM (sistema de informação) interligado com o Campus."],
     en:["Management and configuration of the Campus Online (e-learning platforms) and the CRM (information system) connected to it."],
     de:["Verwaltung und Konfiguration des Campus Online (E-Learning-Plattformen) und des damit verbundenen CRM (Informationssystem)."]},tools:[]},
-{co:"Instituto Técnico de Inovação",sh:"ITI",mono:"ITI",s:[2020,10],e:[2022,12],
+{co:"Instituto Técnico de Inovação",sh:"ITI",lg:"logos/iti.webp",fb:1,s:[2020,10],e:[2022,12],
  t:{pt:"Engenheiro de TI",en:"IT Engineer",de:"IT-Ingenieur"},
  b:{pt:["Gestão e configuração das salas de conferência virtuais (Zoom e Microsoft Teams).","Gestão e configuração da plataforma de e-learning da escola."],
     en:["Management and configuration of the virtual conference rooms (Zoom and Microsoft Teams).","Management and configuration of the school's e-learning platform."],
@@ -330,7 +328,7 @@ const M=a=>a?a[0]*12+a[1]-1:NM;
 const S0=2015*12+6,S1=NM+3,pc=m=>((m-S0)/(S1-S0)*100);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
-const logo=(x,cls="logo")=>x.lg?`<span class="${cls}"><img src="${esc(x.lg)}" alt="" width="64" height="64" loading="lazy"></span>`:`<span class="${cls} mono">${esc(x.mono||"")}</span>`;
+const logo=(x,cls="logo")=>x.lg?`<span class="${cls}${x.fb?" fb":""}"><img src="${esc(x.lg)}" alt="" width="64" height="64" loading="lazy"></span>`:`<span class="${cls} mono">${esc(x.mono||"")}</span>`;
 
 function fmt(a,L){if(!a)return T[L].present;return new Intl.DateTimeFormat(L==="pt"?"pt-PT":L,{month:"short",year:"numeric"}).format(new Date(a[0],a[1]-1,1)).replace(".","")}
 function bar(s,e,c,live){const l=pc(M(s)),w=pc(M(e)+(e?1:0))-l;return `<div class="bar${live?" now":""}" style="left:${l}%;width:${w}%;--c:${c}">${live?'<i class="pk"></i>':""}</div>`}
@@ -356,7 +354,7 @@ function render(L){
   $("tl").innerHTML=h;
 
   $("jobs").innerHTML=JOBS.map(j=>`<article class="job"><div class="when">${esc(fmt(j.s,L))} –<br>${esc(fmt(j.e,L))}<small>${esc(t.mo(M(j.e)-M(j.s)+1))} · ${esc(t.ft)}</small></div>
-    <div><div class="jh">${logo(j)}<h3>${esc(j.t[L])}<span>${esc(j.co)}</span></h3></div><ul>${j.b[L].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    <div><div class="jh">${logo(j)}<h3>${esc(j.t.en)}<span>${esc(j.co)}</span></h3></div><ul>${j.b[L].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
     ${j.tools.length?`<div class="chips" aria-label="${esc(t.tools)}">${j.tools.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>`:""}</div></article>`).join("");
 
   $("eduList").innerHTML=EDU.slice().sort((a,b)=>M(b.s)-M(a.s)).map(e=>`<div class="card"><div class="eh">${logo(e)}<div class="yr">${e.s[0]} – ${e.e[0]}</div></div><h3>${esc(e.t[L])}</h3><p>${esc(e.o)}</p><p style="font-size:14px">${esc(fmt(e.s,L))} – ${esc(fmt(e.e,L))}</p><p class="lede">${esc(e.d[L])}</p><div class="chips">${e.k[L].map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div></div>`).join("");
