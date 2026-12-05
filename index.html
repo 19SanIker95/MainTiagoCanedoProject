@@ -161,6 +161,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <div class="status"><span class="dot"></span><span data-i="status">Atualmente na 7PRINCIPLES</span></div>
       <ul class="facts">
         <li data-i="loc">Esmoriz, Aveiro, Portugal</li>
+        <li id="age"></li>
       </ul>
     </div>
     <div class="photo"><img src="photo.webp" alt="Tiago Canedo" width="360" height="360"></div>
@@ -219,7 +220,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 const T={
 pt:{nExp:"Experiência",nEdu:"Formação",nCert:"Certificados e workshops",nSkills:"Competências",nContact:"Contacto",
 role:"Especialista técnico em suporte de TI, operações de middleware e transferência gerida de ficheiros, com foco em cibersegurança.",
-status:"Atualmente na 7PRINCIPLES",loc:"Esmoriz, Aveiro, Portugal",lic:"Carta de condução B1",tlTitle:"Percurso de 2015 até hoje",kWork:"Trabalho",kEdu:"Formação",kCert:"Certificados e workshops",
+status:"Atualmente na 7PRINCIPLES",loc:"Esmoriz, Aveiro, Portugal",lic:"Carta de condução B1",age:n=>n+" anos",tlTitle:"Percurso de 2015 até hoje",kWork:"Trabalho",kEdu:"Formação",kCert:"Certificados e workshops",
 expIntro:"Operações de TI desde 2020: monitorização, gestão de incidentes segundo ITIL e transferências de dados críticas para clientes do setor financeiro.",
 eduIntro:"Da engenharia de software ao mestrado em cibersegurança, com as unidades curriculares e módulos de cada curso.",certIntro:"O que aprendi em cada curso. Os percursos TryHackMe foram feitos no Cybersecurity Interest Group da 7PRINCIPLES.",nProj:"Projetos",projIntro:"Projetos feitos com AI, os que estão em curso e espaço para o que vem a seguir.",wip:"Em desenvolvimento",live:"Online",open:"Abrir a aplicação",next:"Em breve",units:"Unidades curriculares",mods:"Módulos",
 hard:"Competências técnicas",soft:"Competências pessoais",hobbies:"Interesses",langs:"Línguas",cTitle:"Vamos conversar",
@@ -229,7 +230,7 @@ mo:n=>n<12?n+(n==1?" mês":" meses"):(()=>{const y=Math.floor(n/12),m=n%12;retur
 lv:{Native:"Nativo"},lang:{pt:"Português",en:"Inglês",es:"Espanhol"}},
 en:{nExp:"Experience",nEdu:"Education",nCert:"Certificates & workshops",nSkills:"Skills",nContact:"Contact",
 role:"Technical expert in IT support, middleware operations and managed file transfer, with a focus on cybersecurity.",
-status:"Currently at 7PRINCIPLES",loc:"Esmoriz, Aveiro, Portugal",lic:"Driving licence B1",tlTitle:"Path from 2015 to today",kWork:"Work",kEdu:"Education",kCert:"Certificates & workshops",
+status:"Currently at 7PRINCIPLES",loc:"Esmoriz, Aveiro, Portugal",lic:"Driving licence B1",age:n=>n+" years old",tlTitle:"Path from 2015 to today",kWork:"Work",kEdu:"Education",kCert:"Certificates & workshops",
 expIntro:"IT operations since 2020: monitoring, ITIL incident management and business-critical data transfers for financial-sector clients.",
 eduIntro:"From software engineering to a master's in cybersecurity, with the subjects and modules of each course.",certIntro:"What each course covered. The TryHackMe paths were completed in the 7PRINCIPLES Cybersecurity Interest Group.",nProj:"Projects",projIntro:"Projects built with AI, those in progress, and room for what comes next.",wip:"In progress",live:"Live",open:"Open the app",next:"Coming soon",units:"Subjects",mods:"Modules",
 hard:"Hard skills",soft:"Soft skills",hobbies:"Interests",langs:"Languages",cTitle:"Let's talk",
@@ -239,7 +240,7 @@ mo:n=>{const y=Math.floor(n/12),m=n%12,p=(k,w)=>k+" "+w+(k==1?"":"s");return y?p
 lv:{Native:"Native"},lang:{pt:"Portuguese",en:"English",es:"Spanish"}},
 de:{nExp:"Berufserfahrung",nEdu:"Ausbildung",nCert:"Zertifikate & Workshops",nSkills:"Kompetenzen",nContact:"Kontakt",
 role:"Technischer Experte für IT-Support, Middleware-Betrieb und Managed File Transfer mit Schwerpunkt Cybersicherheit.",
-status:"Derzeit bei 7PRINCIPLES",loc:"Esmoriz, Aveiro, Portugal",lic:"Führerschein B1",tlTitle:"Werdegang von 2015 bis heute",kWork:"Beruf",kEdu:"Ausbildung",kCert:"Zertifikate & Workshops",
+status:"Derzeit bei 7PRINCIPLES",loc:"Esmoriz, Aveiro, Portugal",lic:"Führerschein B1",age:n=>n+" Jahre",tlTitle:"Werdegang von 2015 bis heute",kWork:"Beruf",kEdu:"Ausbildung",kCert:"Zertifikate & Workshops",
 expIntro:"IT-Betrieb seit 2020: Monitoring, Incident Management nach ITIL und geschäftskritische Datentransfers für Kunden aus dem Finanzsektor.",
 eduIntro:"Vom Software-Engineering-Studium zum Master in Cybersicherheit, mit den Fächern und Modulen jedes Kurses.",certIntro:"Was jeder Kurs vermittelt hat. Die TryHackMe-Lernpfade wurden in der Cybersecurity Interest Group von 7PRINCIPLES absolviert.",nProj:"Projekte",projIntro:"Mit KI gebaute Projekte, laufende Arbeiten und Platz für das, was als Nächstes kommt.",wip:"In Arbeit",live:"Online",open:"App öffnen",next:"Demnächst",units:"Fächer",mods:"Module",
 hard:"Fachkompetenzen",soft:"Soziale Kompetenzen",hobbies:"Interessen",langs:"Sprachen",cTitle:"Lassen Sie uns sprechen",
@@ -335,6 +336,7 @@ function bar(s,e,c,live){const l=pc(M(s)),w=pc(M(e)+(e?1:0))-l;return `<div clas
 function render(L){
   const t=T[L];
   document.documentElement.lang=L;
+  {const b=new Date(1995,2,4);let a=now.getFullYear()-b.getFullYear();if(now.getMonth()<b.getMonth()||(now.getMonth()===b.getMonth()&&now.getDate()<b.getDate()))a--;$("age").textContent=t.age(a);}
   document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(typeof t[k]==="string")el.textContent=t[k]});
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
   let gl="";for(let y=2016;y*12<=S1;y++)gl+=`<span class="gl" style="left:${pc(y*12)}%"></span>`;
