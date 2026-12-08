@@ -73,11 +73,22 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:10
 /* sections */
 .sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px 48px;align-items:end;margin-bottom:clamp(24px,3vw,40px)}
 .sec-h p{margin:0;color:var(--mute);max-width:60ch}
-.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 48px;padding:28px 0;border-top:1px solid var(--line)}
+.job{border-top:1px solid var(--line)}
+.job:last-child{border-bottom:1px solid var(--line)}
+.job summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) 44px;gap:12px 48px;align-items:center;padding:22px 0;cursor:pointer;list-style:none;border-radius:10px}
+.job summary::-webkit-details-marker{display:none}
+.job summary:hover h3{color:var(--rose)}
+.job summary:focus-visible{outline:2px solid var(--rose);outline-offset:4px}
+.chev{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;justify-self:end;transition:transform .25s,background .25s}
+.chev::before{content:"";width:10px;height:10px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-3px) rotate(45deg)}
+.job[open] .chev{transform:rotate(180deg);background:var(--panel)}
+.jb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) 44px;gap:0 48px;padding:0 0 28px}
+.jb>div{grid-column:2}
+.job .when{font-size:clamp(19px,1.9vw,24px)}
 .when{font:300 clamp(22px,2.4vw,30px)/1.15 "Inter Tight",sans-serif;color:var(--rose);white-space:normal}
 .when small{display:block;font:500 14px Inter,sans-serif;color:var(--mute);margin-top:8px}
 .job h3 span{display:block;font:400 16px Inter,sans-serif;color:var(--mute);margin-top:6px;letter-spacing:0}
-.job ul{margin:14px 0 0;padding-left:20px}
+.job ul{margin:0;padding-left:20px}
 .job li{margin:4px 0;max-width:68ch}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .chip{color:var(--ink);background:var(--panel);border-color:transparent}
@@ -140,9 +151,9 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:10
 footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 @media(max-width:700px){.projs{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.sec-h,.job,.contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.sec-h,.contact{grid-template-columns:minmax(0,1fr)}.job summary{grid-template-columns:minmax(0,1fr) 44px}.job summary .when{grid-column:1/-1}.job summary .jh{grid-column:1}.jb{grid-template-columns:minmax(0,1fr)}.jb>div{grid-column:1}}
 @media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.photo{order:-1;width:120px}.links{display:none}.tl{--lw:112px}.row .lbl{font-size:13px}.ticks span:nth-child(even){display:none}.tk{padding-left:56px}.tk::before{left:18px}}
-@media(prefers-reduced-motion:reduce){.pj.wip .st::before{animation:none}.pk{animation:none;left:auto;right:4px}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.chev{transition:none}.pj.wip .st::before{animation:none}.pk{animation:none;left:auto;right:4px}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -362,9 +373,11 @@ function render(L){
   h+=`<div class="axis"><div></div><div class="ticks">${ticks.join("")}</div></div>`;
   $("tl").innerHTML=h;
 
-  $("jobs").innerHTML=JOBS.map(j=>`<article class="job"><div class="when">${esc(fmt(j.s,L))} –<br>${esc(fmt(j.e,L))}<small>${esc(t.mo(M(j.e)-M(j.s)+1))} · ${esc(t.ft)}</small></div>
-    <div><div class="jh">${logo(j)}<h3>${esc(j.t.en)}<span>${esc(j.co)}</span></h3></div><ul>${j.b[L].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
-    ${j.tools.length?`<div class="chips" aria-label="${esc(t.tools)}">${j.tools.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>`:""}</div></article>`).join("");
+  const op=[...document.querySelectorAll("#jobs details")].map(d=>d.open);
+  $("jobs").innerHTML=JOBS.map((j,i)=>`<details class="job"${(op.length?op[i]:i===0)?" open":""}><summary><div class="when">${esc(fmt(j.s,L))} – ${esc(fmt(j.e,L))}<small>${esc(t.mo(M(j.e)-M(j.s)+1))} · ${esc(t.ft)}</small></div>
+    <div class="jh">${logo(j)}<h3>${esc(j.t.en)}<span>${esc(j.co)}</span></h3></div><span class="chev" aria-hidden="true"></span></summary>
+    <div class="jb"><div><ul>${j.b[L].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    ${j.tools.length?`<div class="chips" aria-label="${esc(t.tools)}">${j.tools.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>`:""}</div></div></details>`).join("");
 
   $("eduList").innerHTML=EDU.slice().sort((a,b)=>M(b.s)-M(a.s)).map(e=>`<div class="card"><div class="eh">${logo(e)}<div class="yr">${e.s[0]} – ${e.e[0]}</div></div><h3>${esc(e.t[L])}</h3><p>${esc(e.o)}</p><p style="font-size:14px">${esc(fmt(e.s,L))} – ${esc(fmt(e.e,L))}</p><p class="lede">${esc(e.d[L])}</p><div class="chips">${e.k[L].map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div></div>`).join("");
 
