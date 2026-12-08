@@ -111,6 +111,9 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:10
 .pj.live .st{background:var(--rose);color:#1a0f1f}
 .pj .btn{align-self:flex-start;margin-top:6px;position:relative;z-index:1}
 .pj .chips{position:relative;z-index:1}
+.pj.rx{padding-bottom:26px;padding-right:170px}
+@media(max-width:600px){.pj.rx{padding-right:26px}.pj svg.rx{opacity:.2}}
+.pj svg.rx{top:24px;right:24px;width:120px;height:120px;opacity:.55}
 .pj svg.fin{top:auto;right:0;left:0;bottom:0;width:100%;height:110px;opacity:1}
 .pj .st{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:13px;border-radius:999px;padding:4px 12px;background:var(--bg2);color:var(--ink)}
 .pj.live .st::before{content:"";width:8px;height:8px;border-radius:50%;background:#1a0f1f}
@@ -222,7 +225,7 @@ pt:{nExp:"Experiência",nEdu:"Formação",nCert:"Certificados e workshops",nSkil
 role:"Especialista técnico em suporte de TI, operações de middleware e transferência gerida de ficheiros, com foco em cibersegurança.",
 status:"Atualmente na 7PRINCIPLES",loc:"Esmoriz, Aveiro, Portugal",lic:"Carta de condução B1",age:n=>n+" anos",tlTitle:"Percurso de 2015 até hoje",kWork:"Trabalho",kEdu:"Formação",kCert:"Certificados e workshops",
 expIntro:"Operações de TI desde 2020: monitorização, gestão de incidentes segundo ITIL e transferências de dados críticas para clientes do setor financeiro.",
-eduIntro:"Da engenharia de software ao mestrado em cibersegurança, com as unidades curriculares e módulos de cada curso.",certIntro:"O que aprendi em cada curso. Os percursos TryHackMe foram feitos no Cybersecurity Interest Group da 7PRINCIPLES.",nProj:"Projetos",projIntro:"Projetos feitos com AI, os que estão em curso e espaço para o que vem a seguir.",wip:"Em desenvolvimento",live:"Online",open:"Abrir a aplicação",next:"Em breve",units:"Unidades curriculares",mods:"Módulos",
+eduIntro:"Da engenharia de software ao mestrado em cibersegurança, com as unidades curriculares e módulos de cada curso.",certIntro:"O que aprendi em cada curso. Os percursos TryHackMe foram feitos no Cybersecurity Interest Group da 7PRINCIPLES.",nProj:"Projetos",projIntro:"Projetos feitos com AI, os que estão em curso e espaço para o que vem a seguir.",wip:"Em desenvolvimento",live:"Online",open:"Abrir a aplicação",visit:"Ver o site",next:"Em breve",units:"Unidades curriculares",mods:"Módulos",
 hard:"Competências técnicas",soft:"Competências pessoais",hobbies:"Interesses",langs:"Línguas",cTitle:"Vamos conversar",
 cText:"Disponível para conversar sobre operações de TI, middleware e cibersegurança.",email:"Email",present:"Presente",now:"hoje",
 ft:"Tempo inteiro",tools:"Ferramentas principais",verify:"Verificar credencial ↗",work:"Trabalho",study:"Formação",certs:"Certificados",
@@ -232,7 +235,7 @@ en:{nExp:"Experience",nEdu:"Education",nCert:"Certificates & workshops",nSkills:
 role:"Technical expert in IT support, middleware operations and managed file transfer, with a focus on cybersecurity.",
 status:"Currently at 7PRINCIPLES",loc:"Esmoriz, Aveiro, Portugal",lic:"Driving licence B1",age:n=>n+" years old",tlTitle:"Path from 2015 to today",kWork:"Work",kEdu:"Education",kCert:"Certificates & workshops",
 expIntro:"IT operations since 2020: monitoring, ITIL incident management and business-critical data transfers for financial-sector clients.",
-eduIntro:"From software engineering to a master's in cybersecurity, with the subjects and modules of each course.",certIntro:"What each course covered. The TryHackMe paths were completed in the 7PRINCIPLES Cybersecurity Interest Group.",nProj:"Projects",projIntro:"Projects built with AI, those in progress, and room for what comes next.",wip:"In progress",live:"Live",open:"Open the app",next:"Coming soon",units:"Subjects",mods:"Modules",
+eduIntro:"From software engineering to a master's in cybersecurity, with the subjects and modules of each course.",certIntro:"What each course covered. The TryHackMe paths were completed in the 7PRINCIPLES Cybersecurity Interest Group.",nProj:"Projects",projIntro:"Projects built with AI, those in progress, and room for what comes next.",wip:"In progress",live:"Live",open:"Open the app",visit:"Visit the site",next:"Coming soon",units:"Subjects",mods:"Modules",
 hard:"Hard skills",soft:"Soft skills",hobbies:"Interests",langs:"Languages",cTitle:"Let's talk",
 cText:"Happy to talk about IT operations, middleware and cybersecurity.",email:"Email",present:"Present",now:"today",
 ft:"Full time",tools:"Main tools",verify:"Verify credential ↗",work:"Work",study:"Education",certs:"Certificates",
@@ -242,7 +245,7 @@ de:{nExp:"Berufserfahrung",nEdu:"Ausbildung",nCert:"Zertifikate & Workshops",nSk
 role:"Technischer Experte für IT-Support, Middleware-Betrieb und Managed File Transfer mit Schwerpunkt Cybersicherheit.",
 status:"Derzeit bei 7PRINCIPLES",loc:"Esmoriz, Aveiro, Portugal",lic:"Führerschein B1",age:n=>n+" Jahre",tlTitle:"Werdegang von 2015 bis heute",kWork:"Beruf",kEdu:"Ausbildung",kCert:"Zertifikate & Workshops",
 expIntro:"IT-Betrieb seit 2020: Monitoring, Incident Management nach ITIL und geschäftskritische Datentransfers für Kunden aus dem Finanzsektor.",
-eduIntro:"Vom Software-Engineering-Studium zum Master in Cybersicherheit, mit den Fächern und Modulen jedes Kurses.",certIntro:"Was jeder Kurs vermittelt hat. Die TryHackMe-Lernpfade wurden in der Cybersecurity Interest Group von 7PRINCIPLES absolviert.",nProj:"Projekte",projIntro:"Mit KI gebaute Projekte, laufende Arbeiten und Platz für das, was als Nächstes kommt.",wip:"In Arbeit",live:"Online",open:"App öffnen",next:"Demnächst",units:"Fächer",mods:"Module",
+eduIntro:"Vom Software-Engineering-Studium zum Master in Cybersicherheit, mit den Fächern und Modulen jedes Kurses.",certIntro:"Was jeder Kurs vermittelt hat. Die TryHackMe-Lernpfade wurden in der Cybersecurity Interest Group von 7PRINCIPLES absolviert.",nProj:"Projekte",projIntro:"Mit KI gebaute Projekte, laufende Arbeiten und Platz für das, was als Nächstes kommt.",wip:"In Arbeit",live:"Online",open:"App öffnen",visit:"Website ansehen",next:"Demnächst",units:"Fächer",mods:"Module",
 hard:"Fachkompetenzen",soft:"Soziale Kompetenzen",hobbies:"Interessen",langs:"Sprachen",cTitle:"Lassen Sie uns sprechen",
 cText:"Gerne im Austausch über IT-Betrieb, Middleware und Cybersicherheit.",email:"E-Mail",present:"Heute",now:"heute",
 ft:"Vollzeit",tools:"Wichtigste Tools",verify:"Nachweis prüfen ↗",work:"Beruf",study:"Ausbildung",certs:"Zertifikate",
@@ -311,6 +314,11 @@ const PROJ=[
     en:"A web app to manage personal finances, built with the help of AI (Claude): a dashboard with net worth, income and expenses, wealth over time, accounts and ETFs, invoices by category with price-increase alerts, bills with reminders, savings goals, tasks, CSV export and backups.",
     de:"Web-App zur Verwaltung der persönlichen Finanzen, mit Hilfe von KI (Claude) entwickelt: Dashboard mit Vermögen, Einnahmen und Ausgaben, Vermögensentwicklung, Konten und ETFs, Rechnungen nach Kategorie mit Preiserhöhungs-Warnungen, Zahlungen mit Erinnerungen, Sparziele, Aufgaben, CSV-Export und Backups."},
  tags:["AI","Web app","GitHub Pages","CSV","Mobile"]},
+{st:"live",ic:"rx",u:"https://farmaciatiagoprototipo.vercel.app/",t:{pt:"Farmácia Tiago (protótipo)",en:"Farmácia Tiago (prototype)",de:"Farmácia Tiago (Prototyp)"},
+ d:{pt:"Protótipo de site para uma farmácia de bairro, desenvolvido com a ajuda de AI (Claude): estado de abertura e horário em destaque, catálogo de serviços de saúde com marcação online, reserva de medicamentos, conteúdos de saúde e prevenção, farmácias de serviço e contactos. Usa dados fictícios.",
+    en:"A website prototype for a neighbourhood pharmacy, built with the help of AI (Claude): live opening status and hours, a catalogue of health services with online booking, medicine reservations, health and prevention content, on-duty pharmacies and contacts. Uses fictional data.",
+    de:"Website-Prototyp für eine Stadtteilapotheke, mit Hilfe von KI (Claude) entwickelt: aktueller Öffnungsstatus und Zeiten, Katalog von Gesundheitsleistungen mit Online-Terminbuchung, Medikamentenreservierung, Inhalte zu Gesundheit und Vorsorge, Notdienstapotheken und Kontakt. Mit fiktiven Daten."},
+ tags:["AI","Web design","Prototype","Vercel"]},
 {st:"wip",t:{pt:"Outros projetos de AI",en:"More AI projects",de:"Weitere KI-Projekte"},
  d:{pt:"Mais projetos com inteligência artificial em que estou a trabalhar neste momento.",en:"More artificial intelligence projects I am working on right now.",de:"Weitere KI-Projekte, an denen ich gerade arbeite."},tags:[]},
 {st:"next",t:{pt:"Próximos projetos",en:"Upcoming projects",de:"Kommende Projekte"},
@@ -364,7 +372,8 @@ function render(L){
 
   const NET='<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="var(--rose)" stroke-width="1.2"><path d="M20 30L50 20L80 35L70 70L35 80L20 30M50 20L50 50L80 35M50 50L70 70M50 50L35 80M50 50L20 30"/></g><g fill="var(--rose)"><circle cx="20" cy="30" r="4"/><circle cx="50" cy="20" r="4"/><circle cx="80" cy="35" r="4"/><circle cx="70" cy="70" r="4"/><circle cx="35" cy="80" r="4"/><circle cx="50" cy="50" r="6"/></g></svg>';
   const FIN='<svg class="fin" viewBox="0 0 200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80L25 70L50 74L75 58L100 62L125 44L150 40L175 24L200 14V90H0Z" fill="var(--rose)" opacity=".18"/><path d="M0 80L25 70L50 74L75 58L100 62L125 44L150 40L175 24L200 14" fill="none" stroke="var(--rose)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>';
-  $("projList").innerHTML=PROJ.map(p=>`<article class="pj ${p.st}"><span class="st">${esc(t[p.st])}</span><h3>${esc(p.t[L])}</h3><p>${esc(p.d[L])}</p>${p.tags.length?`<div class="chips">${p.tags.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>`:""}${p.u?`<a class="btn" href="${esc(p.u)}" target="_blank" rel="noopener"><span>${esc(t.open)}</span><small>↗</small></a>`:""}${p.st==="live"?FIN:p.st==="wip"?NET:""}</article>`).join("");
+  const RX='<svg class="rx" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="var(--rose)" stroke-width="1.4"><path d="M38 10h24v28h28v24H62v28H38V62H10V38h28z"/><path d="M44 16h12v28h28v12H56v28H44V56H16V44h28z" opacity=".5"/></g></svg>';
+  $("projList").innerHTML=PROJ.map(p=>`<article class="pj ${p.st} ${p.ic||""}"><span class="st">${esc(t[p.st])}</span><h3>${esc(p.t[L])}</h3><p>${esc(p.d[L])}</p>${p.tags.length?`<div class="chips">${p.tags.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>`:""}${p.u?`<a class="btn" href="${esc(p.u)}" target="_blank" rel="noopener"><span>${esc(p.ic==="rx"?t.visit:t.open)}</span><small>↗</small></a>`:""}${p.ic==="rx"?RX:p.st==="live"?FIN:p.st==="wip"?NET:""}</article>`).join("");
   $("hard").innerHTML=HARD.map(x=>`<span class="chip">${esc(x)}</span>`).join("");
   $("soft").innerHTML=SOFT[L].map(x=>`<span class="chip">${esc(x)}</span>`).join("");
   $("hob").innerHTML=HOB[L].map(x=>`<span class="chip">${esc(x)}</span>`).join("");
