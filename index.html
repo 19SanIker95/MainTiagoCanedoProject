@@ -117,6 +117,14 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:10
 .pj{position:relative;border-radius:18px;padding:26px;min-height:220px;display:flex;flex-direction:column;gap:10px;background:var(--panel);overflow:hidden}
 .pj.next{background:none;border:1px dashed var(--line)}
 .pj h3{font-size:26px;font-weight:500}
+.pjd .jb p{margin:0;color:var(--ink);opacity:.88;max-width:68ch}
+.pjd .btn{display:inline-flex;margin-top:18px}
+.pico{background:var(--panel)}
+.pico svg{width:62%;height:62%}
+.pjd .st{display:inline-flex;align-items:center;gap:8px;font-size:13px;border-radius:999px;padding:4px 12px;background:var(--panel);color:var(--ink)}
+.pjd.live .st{background:var(--rose);color:#1a0f1f}
+.pjd.live .st::before{content:"";width:8px;height:8px;border-radius:50%;background:#1a0f1f}
+.pjd.wip .st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rose)}
 .pj p{margin:0;color:var(--mute);max-width:62ch}
 .pj.live{grid-column:1/-1;padding-bottom:120px}
 .pj.live .st{background:var(--rose);color:#1a0f1f}
@@ -195,7 +203,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 <section class="band alt" id="proj"><div class="wrap">
   <div class="sec-h"><h2 data-i="nProj">Projetos</h2><p data-i="projIntro">Projetos de AI em curso e espaço para o que vem a seguir.</p></div>
-  <div class="projs" id="projList"></div>
+  <div id="projList"></div>
 </div></section>
 
 <section class="band" id="edu"><div class="wrap">
@@ -374,7 +382,7 @@ function render(L){
   $("tl").innerHTML=h;
 
   const op=[...document.querySelectorAll("#jobs details")].map(d=>d.open);
-  $("jobs").innerHTML=JOBS.map((j,i)=>`<details class="job"${(op.length?op[i]:i===0)?" open":""}><summary><div class="when">${esc(fmt(j.s,L))} – ${esc(fmt(j.e,L))}<small>${esc(t.mo(M(j.e)-M(j.s)+1))} · ${esc(t.ft)}</small></div>
+  $("jobs").innerHTML=JOBS.map((j,i)=>`<details class="job"${op[i]?" open":""}><summary><div class="when">${esc(fmt(j.s,L))} – ${esc(fmt(j.e,L))}<small>${esc(t.mo(M(j.e)-M(j.s)+1))} · ${esc(t.ft)}</small></div>
     <div class="jh">${logo(j)}<h3>${esc(j.t.en)}<span>${esc(j.co)}</span></h3></div><span class="chev" aria-hidden="true"></span></summary>
     <div class="jb"><div><ul>${j.b[L].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
     ${j.tools.length?`<div class="chips" aria-label="${esc(t.tools)}">${j.tools.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>`:""}</div></div></details>`).join("");
@@ -386,7 +394,14 @@ function render(L){
   const NET='<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="var(--rose)" stroke-width="1.2"><path d="M20 30L50 20L80 35L70 70L35 80L20 30M50 20L50 50L80 35M50 50L70 70M50 50L35 80M50 50L20 30"/></g><g fill="var(--rose)"><circle cx="20" cy="30" r="4"/><circle cx="50" cy="20" r="4"/><circle cx="80" cy="35" r="4"/><circle cx="70" cy="70" r="4"/><circle cx="35" cy="80" r="4"/><circle cx="50" cy="50" r="6"/></g></svg>';
   const FIN='<svg class="fin" viewBox="0 0 200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80L25 70L50 74L75 58L100 62L125 44L150 40L175 24L200 14V90H0Z" fill="var(--rose)" opacity=".18"/><path d="M0 80L25 70L50 74L75 58L100 62L125 44L150 40L175 24L200 14" fill="none" stroke="var(--rose)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>';
   const RX='<svg class="rx" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="var(--rose)" stroke-width="1.4"><path d="M38 10h24v28h28v24H62v28H38V62H10V38h28z"/><path d="M44 16h12v28h28v12H56v28H44V56H16V44h28z" opacity=".5"/></g></svg>';
-  $("projList").innerHTML=PROJ.map(p=>`<article class="pj ${p.st} ${p.ic||""}"><span class="st">${esc(t[p.st])}</span><h3>${esc(p.t[L])}</h3><p>${esc(p.d[L])}</p>${p.tags.length?`<div class="chips">${p.tags.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>`:""}${p.u?`<a class="btn" href="${esc(p.u)}" target="_blank" rel="noopener"><span>${esc(p.ic==="rx"?t.visit:t.open)}</span><small>↗</small></a>`:""}${p.ic==="rx"?RX:p.st==="live"?FIN:p.st==="wip"?NET:""}</article>`).join("");
+  const IC={live:'<svg viewBox="0 0 40 40"><path d="M5 31L13 24L19 27L27 16L35 9" fill="none" stroke="var(--rose)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    rx:'<svg viewBox="0 0 40 40"><path d="M16 7h8v9h9v8h-9v9h-8v-9H7v-8h9z" fill="var(--rose)"/></svg>',
+    wip:'<svg viewBox="0 0 40 40"><g stroke="var(--rose)" stroke-width="1.6" fill="none"><path d="M8 12L20 7L32 14L28 30L13 33Z M20 7V20L32 14M20 20L28 30M20 20L13 33M20 20L8 12"/></g><circle cx="20" cy="20" r="3.5" fill="var(--rose)"/></svg>',
+    next:'<svg viewBox="0 0 40 40"><path d="M20 10v20M10 20h20" stroke="var(--mute)" stroke-width="3" stroke-linecap="round"/></svg>'};
+  const opp=[...document.querySelectorAll("#projList details")].map(d=>d.open);
+  $("projList").innerHTML=PROJ.map((p,i)=>`<details class="job pjd ${p.st}"${opp[i]?" open":""}><summary><div><span class="st">${esc(t[p.st])}</span></div>
+    <div class="jh"><span class="logo pico">${IC[p.ic||p.st]}</span><h3>${esc(p.t[L])}${p.tags.length?`<span>${esc(p.tags.join(" · "))}</span>`:""}</h3></div><span class="chev" aria-hidden="true"></span></summary>
+    <div class="jb"><div><p>${esc(p.d[L])}</p>${p.tags.length?`<div class="chips">${p.tags.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>`:""}${p.u?`<a class="btn" href="${esc(p.u)}" target="_blank" rel="noopener"><span>${esc(p.ic==="rx"?t.visit:t.open)}</span><small>↗</small></a>`:""}</div></div></details>`).join("");
   $("hard").innerHTML=HARD.map(x=>`<span class="chip">${esc(x)}</span>`).join("");
   $("soft").innerHTML=SOFT[L].map(x=>`<span class="chip">${esc(x)}</span>`).join("");
   $("hob").innerHTML=HOB[L].map(x=>`<span class="chip">${esc(x)}</span>`).join("");
