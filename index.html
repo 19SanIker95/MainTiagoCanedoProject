@@ -338,6 +338,11 @@ const PROJ=[
     en:"A website prototype for a neighbourhood pharmacy, built with the help of AI (Claude): live opening status and hours, a catalogue of health services with online booking, medicine reservations, health and prevention content, on-duty pharmacies and contacts. Uses fictional data.",
     de:"Website-Prototyp für eine Stadtteilapotheke, mit Hilfe von KI (Claude) entwickelt: aktueller Öffnungsstatus und Zeiten, Katalog von Gesundheitsleistungen mit Online-Terminbuchung, Medikamentenreservierung, Inhalte zu Gesundheit und Vorsorge, Notdienstapotheken und Kontakt. Mit fiktiven Daten."},
  tags:["AI","Web design","Prototype","Vercel"]},
+{st:"live",ic:"bk",u:"livro-digital/index.html",t:{pt:"Livro digital com voucher escondido",en:"Digital gift book with a hidden voucher",de:"Digitales Geschenkbuch mit verstecktem Gutschein"},
+ d:{pt:"Livro digital para oferecer um presente, desenvolvido com a ajuda de AI (Claude). As páginas folheiam-se com o dedo, com o rato ou com o teclado, com música e adaptação a telemóvel e computador. No fim, o voucher está cifrado na página (AES-GCM, com chave PBKDF2 gerada no browser) e só aparece com a resposta certa a uma pergunta. Esta demonstração, em português, usa dados fictícios: a resposta é \"convidado\".",
+    en:"A digital book for giving a present, built with the help of AI (Claude). Pages turn by touch, mouse or keyboard, with music and layouts for phone and desktop. At the end, the voucher is encrypted in the page (AES-GCM, with a PBKDF2 key derived in the browser) and only appears with the right answer to a question. This demo is in Portuguese and uses fictional data: the answer is \"convidado\".",
+    de:"Ein digitales Buch zum Verschenken, mit Hilfe von KI (Claude) entwickelt. Die Seiten lassen sich per Finger, Maus oder Tastatur umblättern, mit Musik und Layouts für Handy und Desktop. Am Ende ist der Gutschein in der Seite verschlüsselt (AES-GCM, mit im Browser abgeleitetem PBKDF2-Schlüssel) und erscheint nur mit der richtigen Antwort auf eine Frage. Diese Demo ist auf Portugiesisch und nutzt fiktive Daten: Die Antwort lautet \"convidado\"."},
+ tags:["AI","Web design","Web Crypto","Mobile"]},
 {st:"wip",t:{pt:"Outros projetos de AI",en:"More AI projects",de:"Weitere KI-Projekte"},
  d:{pt:"Mais projetos com inteligência artificial em que estou a trabalhar neste momento.",en:"More artificial intelligence projects I am working on right now.",de:"Weitere KI-Projekte, an denen ich gerade arbeite."},tags:[]},
 {st:"next",t:{pt:"Próximos projetos",en:"Upcoming projects",de:"Kommende Projekte"},
@@ -396,6 +401,7 @@ function render(L){
   const RX='<svg class="rx" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="var(--rose)" stroke-width="1.4"><path d="M38 10h24v28h28v24H62v28H38V62H10V38h28z"/><path d="M44 16h12v28h28v12H56v28H44V56H16V44h28z" opacity=".5"/></g></svg>';
   const IC={live:'<svg viewBox="0 0 40 40"><path d="M5 31L13 24L19 27L27 16L35 9" fill="none" stroke="var(--rose)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     rx:'<svg viewBox="0 0 40 40"><path d="M16 7h8v9h9v8h-9v9h-8v-9H7v-8h9z" fill="var(--rose)"/></svg>',
+    bk:'<svg viewBox="0 0 40 40"><path d="M20 11C16 8 11 7 5 8V31C11 30 16 31 20 34C24 31 29 30 35 31V8C29 7 24 8 20 11ZM20 11V34" fill="none" stroke="var(--rose)" stroke-width="2.6" stroke-linejoin="round"/></svg>',
     wip:'<svg viewBox="0 0 40 40"><g stroke="var(--rose)" stroke-width="1.6" fill="none"><path d="M8 12L20 7L32 14L28 30L13 33Z M20 7V20L32 14M20 20L28 30M20 20L13 33M20 20L8 12"/></g><circle cx="20" cy="20" r="3.5" fill="var(--rose)"/></svg>',
     next:'<svg viewBox="0 0 40 40"><path d="M20 10v20M10 20h20" stroke="var(--mute)" stroke-width="3" stroke-linecap="round"/></svg>'};
   const opp=[...document.querySelectorAll("#projList details")].map(d=>d.open);
