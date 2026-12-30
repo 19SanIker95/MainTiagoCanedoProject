@@ -117,6 +117,50 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:10
 .edu .card .chips{margin-top:8px}
 .edu .card .chip{background:var(--bg2);font-size:13px;padding:4px 11px}
 .edu .card .lede{color:var(--ink);opacity:.88}
+#projList .pf{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.pf button{font:500 14px Inter,sans-serif;color:var(--mute);background:none;border:1px solid var(--line);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer}
+.pf button small{font-size:12px;opacity:.7;margin-left:4px}
+.pf button[aria-pressed=true]{background:var(--ink);color:#1a0f1f;border-color:var(--ink)}
+.pf button:hover:not([aria-pressed=true]){color:var(--ink);border-color:var(--mute)}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.pc{display:flex;flex-direction:column;background:var(--panel);border-radius:20px;overflow:hidden;border:1px solid color-mix(in srgb,var(--line) 60%,transparent);transition:transform .25s,box-shadow .25s,border-color .25s}
+.pc:not(.soon):hover{transform:translateY(-4px);border-color:hsl(var(--h) 70% 70% / .5);box-shadow:0 18px 40px -18px hsl(var(--h) 80% 60% / .55)}
+.pc[hidden]{display:none}
+@media(min-width:960px){.pc.big{grid-column:span 2}.pg.filtered .pc.big{grid-column:auto}}
+.cov{position:relative;display:block;height:168px;background:radial-gradient(120% 90% at 85% 15%,hsl(var(--h) 70% 45% / .55),transparent 60%),linear-gradient(140deg,hsl(var(--h) 40% 24%),hsl(var(--h) 45% 11%));overflow:hidden}
+.pc.big .cov{height:200px}
+.cov::after{content:"";position:absolute;inset:0;background-image:radial-gradient(hsl(var(--h) 80% 85% / .12) 1px,transparent 1px);background-size:14px 14px}
+.cov .bar{position:absolute;left:14px;right:14px;top:12px;display:flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:9px;background:rgb(0 0 0 / .28);z-index:1}
+.cov .bar i{width:7px;height:7px;border-radius:50%;background:rgb(255 255 255 / .35)}
+.cov .bar b{font:500 12px Inter,sans-serif;color:rgb(255 255 255 / .75);margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cov .art{position:absolute;left:50%;top:58%;width:84px;height:84px;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:24px;background:rgb(255 255 255 / .08);backdrop-filter:blur(4px);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .14);--rose:hsl(var(--h) 95% 78%);--mute:hsl(var(--h) 60% 80%);transition:transform .3s;z-index:1}
+.pc.big .cov .art{width:104px;height:104px}
+.cov .art svg{width:58%;height:58%}
+.pc:hover .cov .art{transform:translate(-50%,-50%) scale(1.08) rotate(-3deg)}
+.pb{display:flex;flex-direction:column;gap:10px;padding:18px 20px 20px;flex:1}
+.pt{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pc .st{display:inline-flex;align-items:center;gap:7px;font-size:12px;border-radius:999px;padding:3px 10px;background:var(--rose);color:#1a0f1f;font-weight:600}
+.pc .st::before{content:"";width:7px;height:7px;border-radius:50%;background:#1a0f1f}
+.pc .cat{font-size:13px;color:var(--mute)}
+.pc h3{font-size:21px;line-height:1.2}
+.pc h3 a{color:var(--ink);text-decoration:none}
+.pc h3 a:hover{color:var(--rose)}
+.clamp{margin:0;color:var(--mute);font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.clamp.open{-webkit-line-clamp:unset;display:block}
+.more{align-self:flex-start;background:none;border:0;padding:4px 0;min-height:32px;color:var(--rose);font:500 14px Inter,sans-serif;cursor:pointer}
+.pc .chips{margin-top:2px;gap:6px}
+.pc .chip{background:var(--bg2);font-size:12px;padding:4px 10px}
+.go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:12px;background:var(--bg2);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;transition:background .2s,color .2s}
+.pc:hover .go,.go:focus-visible{background:var(--rose);color:#1a0f1f}
+.pc.soon{flex-direction:row;align-items:flex-start;gap:16px;padding:22px;background:none;border:1px dashed var(--line)}
+.pc.soon .art{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--panel)}
+.pc.soon .art svg{width:60%;height:60%}
+.pc.soon .st{background:var(--panel);color:var(--ink);font-weight:500}
+.pc.soon.next .st::before{display:none}
+.pc.soon.wip .st::before{background:var(--rose)}
+.pc.soon h3{font-size:19px;margin-top:10px}
+.pc.soon p{margin:6px 0 0;color:var(--mute);font-size:15px}
+@media(prefers-reduced-motion:reduce){.pc,.cov .art{transition:none}.pc:hover{transform:none}}
 .projs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .pj .chip{background:var(--bg2)}
 .pj{position:relative;border-radius:18px;padding:26px;min-height:220px;display:flex;flex-direction:column;gap:10px;background:var(--panel);overflow:hidden}
@@ -249,7 +293,7 @@ pt:{nExp:"Experiência",nEdu:"Formação",nCert:"Certificados e workshops",nSkil
 role:"Especialista técnico em suporte de TI, operações de middleware e transferência gerida de ficheiros, com foco em cibersegurança.",
 status:"Atualmente na 7PRINCIPLES",loc:"Esmoriz, Aveiro, Portugal",lic:"Carta de condução B1",age:n=>n+" anos",tlTitle:"Percurso de 2015 até hoje",kWork:"Trabalho",kEdu:"Formação",kCert:"Certificados e workshops",
 expIntro:"Operações de TI desde 2020: monitorização, gestão de incidentes segundo ITIL e transferências de dados críticas para clientes do setor financeiro.",
-eduIntro:"Da engenharia de software ao mestrado em cibersegurança, com as unidades curriculares e módulos de cada curso.",certIntro:"O que aprendi em cada curso. Os percursos TryHackMe foram feitos no Cybersecurity Interest Group da 7PRINCIPLES.",nProj:"Projetos",projIntro:"Projetos feitos com AI, os que estão em curso e espaço para o que vem a seguir.",wip:"Em desenvolvimento",live:"Online",open:"Abrir a aplicação",visit:"Ver o site",next:"Em breve",units:"Unidades curriculares",mods:"Módulos",
+eduIntro:"Da engenharia de software ao mestrado em cibersegurança, com as unidades curriculares e módulos de cada curso.",certIntro:"O que aprendi em cada curso. Os percursos TryHackMe foram feitos no Cybersecurity Interest Group da 7PRINCIPLES.",nProj:"Projetos",projIntro:"Projetos feitos com AI, os que estão em curso e espaço para o que vem a seguir.",wip:"Em desenvolvimento",fAll:"Todos",fApp:"Aplicações",fFam:"Jogos e família",fWeb:"Sites",more:"Ler mais",less:"Ler menos",live:"Online",open:"Abrir a aplicação",visit:"Ver o site",next:"Em breve",units:"Unidades curriculares",mods:"Módulos",
 hard:"Competências técnicas",soft:"Competências pessoais",hobbies:"Interesses",langs:"Línguas",cTitle:"Vamos conversar",
 cText:"Disponível para conversar sobre operações de TI, middleware e cibersegurança.",email:"Email",present:"Presente",now:"hoje",
 ft:"Tempo inteiro",tools:"Ferramentas principais",verify:"Verificar credencial ↗",work:"Trabalho",study:"Formação",certs:"Certificados",
@@ -259,7 +303,7 @@ en:{nExp:"Experience",nEdu:"Education",nCert:"Certificates & workshops",nSkills:
 role:"Technical expert in IT support, middleware operations and managed file transfer, with a focus on cybersecurity.",
 status:"Currently at 7PRINCIPLES",loc:"Esmoriz, Aveiro, Portugal",lic:"Driving licence B1",age:n=>n+" years old",tlTitle:"Path from 2015 to today",kWork:"Work",kEdu:"Education",kCert:"Certificates & workshops",
 expIntro:"IT operations since 2020: monitoring, ITIL incident management and business-critical data transfers for financial-sector clients.",
-eduIntro:"From software engineering to a master's in cybersecurity, with the subjects and modules of each course.",certIntro:"What each course covered. The TryHackMe paths were completed in the 7PRINCIPLES Cybersecurity Interest Group.",nProj:"Projects",projIntro:"Projects built with AI, those in progress, and room for what comes next.",wip:"In progress",live:"Live",open:"Open the app",visit:"Visit the site",next:"Coming soon",units:"Subjects",mods:"Modules",
+eduIntro:"From software engineering to a master's in cybersecurity, with the subjects and modules of each course.",certIntro:"What each course covered. The TryHackMe paths were completed in the 7PRINCIPLES Cybersecurity Interest Group.",nProj:"Projects",projIntro:"Projects built with AI, those in progress, and room for what comes next.",wip:"In progress",fAll:"All",fApp:"Apps",fFam:"Games & family",fWeb:"Websites",more:"Read more",less:"Read less",live:"Live",open:"Open the app",visit:"Visit the site",next:"Coming soon",units:"Subjects",mods:"Modules",
 hard:"Hard skills",soft:"Soft skills",hobbies:"Interests",langs:"Languages",cTitle:"Let's talk",
 cText:"Happy to talk about IT operations, middleware and cybersecurity.",email:"Email",present:"Present",now:"today",
 ft:"Full time",tools:"Main tools",verify:"Verify credential ↗",work:"Work",study:"Education",certs:"Certificates",
@@ -269,7 +313,7 @@ de:{nExp:"Berufserfahrung",nEdu:"Ausbildung",nCert:"Zertifikate & Workshops",nSk
 role:"Technischer Experte für IT-Support, Middleware-Betrieb und Managed File Transfer mit Schwerpunkt Cybersicherheit.",
 status:"Derzeit bei 7PRINCIPLES",loc:"Esmoriz, Aveiro, Portugal",lic:"Führerschein B1",age:n=>n+" Jahre",tlTitle:"Werdegang von 2015 bis heute",kWork:"Beruf",kEdu:"Ausbildung",kCert:"Zertifikate & Workshops",
 expIntro:"IT-Betrieb seit 2020: Monitoring, Incident Management nach ITIL und geschäftskritische Datentransfers für Kunden aus dem Finanzsektor.",
-eduIntro:"Vom Software-Engineering-Studium zum Master in Cybersicherheit, mit den Fächern und Modulen jedes Kurses.",certIntro:"Was jeder Kurs vermittelt hat. Die TryHackMe-Lernpfade wurden in der Cybersecurity Interest Group von 7PRINCIPLES absolviert.",nProj:"Projekte",projIntro:"Mit KI gebaute Projekte, laufende Arbeiten und Platz für das, was als Nächstes kommt.",wip:"In Arbeit",live:"Online",open:"App öffnen",visit:"Website ansehen",next:"Demnächst",units:"Fächer",mods:"Module",
+eduIntro:"Vom Software-Engineering-Studium zum Master in Cybersicherheit, mit den Fächern und Modulen jedes Kurses.",certIntro:"Was jeder Kurs vermittelt hat. Die TryHackMe-Lernpfade wurden in der Cybersecurity Interest Group von 7PRINCIPLES absolviert.",nProj:"Projekte",projIntro:"Mit KI gebaute Projekte, laufende Arbeiten und Platz für das, was als Nächstes kommt.",wip:"In Arbeit",fAll:"Alle",fApp:"Apps",fFam:"Spiele & Familie",fWeb:"Websites",more:"Mehr lesen",less:"Weniger",live:"Online",open:"App öffnen",visit:"Website ansehen",next:"Demnächst",units:"Fächer",mods:"Module",
 hard:"Fachkompetenzen",soft:"Soziale Kompetenzen",hobbies:"Interessen",langs:"Sprachen",cTitle:"Lassen Sie uns sprechen",
 cText:"Gerne im Austausch über IT-Betrieb, Middleware und Cybersicherheit.",email:"E-Mail",present:"Heute",now:"heute",
 ft:"Vollzeit",tools:"Wichtigste Tools",verify:"Nachweis prüfen ↗",work:"Beruf",study:"Ausbildung",certs:"Zertifikate",
@@ -333,32 +377,32 @@ const CERTS=[
  d:{pt:"Como funciona a web (HTTP, DNS, cookies), vulnerabilidades OWASP Top 10 e testes de aplicações com Burp Suite.",en:"How the web works (HTTP, DNS, cookies), OWASP Top 10 vulnerabilities and application testing with Burp Suite.",de:"Wie das Web funktioniert (HTTP, DNS, Cookies), OWASP-Top-10-Schwachstellen und Anwendungstests mit Burp Suite."}}];
 
 const PROJ=[
-{st:"live",u:"https://19saniker95.github.io/contas/index.html",t:{pt:"Gestão de contas e da casa",en:"Family finance and home manager",de:"Finanz- und Haushaltsmanager"},
+{st:"live",cat:"app",h:330,u:"https://19saniker95.github.io/contas/index.html",t:{pt:"Gestão de contas e da casa",en:"Family finance and home manager",de:"Finanz- und Haushaltsmanager"},
  d:{pt:"Aplicação web para gerir as finanças e a vida da família, desenvolvida com a ajuda de AI (Claude). Reúne as contas, receitas, despesas, orçamentos e ETFs num painel com a evolução do património; faturas em PDF por categoria com alertas de aumento de preço; contas a pagar com lembretes; objetivos de poupança; lista de tarefas; calendário familiar com uma cor por pessoa; lista de compras partilhada e atualizada em tempo real; gestão do carro (inspeção, seguro, IUC e revisões); e consumos de luz, gás e água com gráficos e alertas. Disponível em português, inglês e alemão, com modo convidado, exportação para Excel (CSV) e cópias de segurança.",
     en:"A web app to manage a family's finances and day-to-day life, built with the help of AI (Claude). It brings accounts, income, expenses, budgets and ETFs together in a dashboard with net worth over time; PDF invoices by category with price-increase alerts; bills with reminders; savings goals; a to-do list; a family calendar with one colour per person; a shared shopping list that updates live; car management (inspection, insurance, road tax and servicing); and electricity, gas and water readings with charts and alerts. Available in Portuguese, English and German, with a guest mode, Excel (CSV) export and backups.",
     de:"Web-App für die Finanzen und den Alltag einer Familie, mit Hilfe von KI (Claude) entwickelt. Sie vereint Konten, Einnahmen, Ausgaben, Budgets und ETFs in einem Dashboard mit Vermögensentwicklung; PDF-Rechnungen nach Kategorie mit Preiserhöhungs-Warnungen; Zahlungen mit Erinnerungen; Sparziele; eine To-do-Liste; einen Familienkalender mit einer Farbe pro Person; eine geteilte Einkaufsliste mit Live-Aktualisierung; Autoverwaltung (TÜV, Versicherung, Kfz-Steuer, Inspektionen); sowie Strom-, Gas- und Wasserverbrauch mit Diagrammen und Warnungen. Auf Portugiesisch, Englisch und Deutsch, mit Gastmodus, Excel-Export (CSV) und Backups."},
  tags:["AI","Web app","Supabase","GitHub Pages","PT / EN / DE","Mobile"]},
-{st:"live",ic:"rx",u:"https://farmaciatiagoprototipo.vercel.app/",t:{pt:"Farmácia Tiago (protótipo)",en:"Farmácia Tiago (prototype)",de:"Farmácia Tiago (Prototyp)"},
+{st:"live",cat:"web",h:150,ic:"rx",u:"https://farmaciatiagoprototipo.vercel.app/",t:{pt:"Farmácia Tiago (protótipo)",en:"Farmácia Tiago (prototype)",de:"Farmácia Tiago (Prototyp)"},
  d:{pt:"Protótipo de site para uma farmácia de bairro, desenvolvido com a ajuda de AI (Claude): estado de abertura e horário em destaque, catálogo de serviços de saúde com marcação online, reserva de medicamentos, conteúdos de saúde e prevenção, farmácias de serviço e contactos. Usa dados fictícios.",
     en:"A website prototype for a neighbourhood pharmacy, built with the help of AI (Claude): live opening status and hours, a catalogue of health services with online booking, medicine reservations, health and prevention content, on-duty pharmacies and contacts. Uses fictional data.",
     de:"Website-Prototyp für eine Stadtteilapotheke, mit Hilfe von KI (Claude) entwickelt: aktueller Öffnungsstatus und Zeiten, Katalog von Gesundheitsleistungen mit Online-Terminbuchung, Medikamentenreservierung, Inhalte zu Gesundheit und Vorsorge, Notdienstapotheken und Kontakt. Mit fiktiven Daten."},
  tags:["AI","Web design","Prototype","Vercel"]},
-{st:"live",ic:"bk",u:"livro-digital/index.html",t:{pt:"Livro digital com voucher escondido",en:"Digital gift book with a hidden voucher",de:"Digitales Geschenkbuch mit verstecktem Gutschein"},
+{st:"live",cat:"web",h:20,ic:"bk",u:"livro-digital/index.html",t:{pt:"Livro digital com voucher escondido",en:"Digital gift book with a hidden voucher",de:"Digitales Geschenkbuch mit verstecktem Gutschein"},
  d:{pt:"Livro digital para oferecer um presente, desenvolvido com a ajuda de AI (Claude). As páginas folheiam-se com o dedo, com o rato ou com o teclado, com música e adaptação a telemóvel e computador. No fim, o voucher está cifrado na página (AES-GCM, com chave PBKDF2 gerada no browser) e só aparece com a resposta certa a uma pergunta. Esta demonstração, em português, usa dados fictícios: a resposta é \"convidado\".",
     en:"A digital book for giving a present, built with the help of AI (Claude). Pages turn by touch, mouse or keyboard, with music and layouts for phone and desktop. At the end, the voucher is encrypted in the page (AES-GCM, with a PBKDF2 key derived in the browser) and only appears with the right answer to a question. This demo is in Portuguese and uses fictional data: the answer is \"convidado\".",
     de:"Ein digitales Buch zum Verschenken, mit Hilfe von KI (Claude) entwickelt. Die Seiten lassen sich per Finger, Maus oder Tastatur umblättern, mit Musik und Layouts für Handy und Desktop. Am Ende ist der Gutschein in der Seite verschlüsselt (AES-GCM, mit im Browser abgeleitetem PBKDF2-Schlüssel) und erscheint nur mit der richtigen Antwort auf eine Frage. Diese Demo ist auf Portugiesisch und nutzt fiktive Daten: Die Antwort lautet \"convidado\"."},
  tags:["AI","Web design","Web Crypto","Mobile"]},
-{st:"live",ic:"note",u:"https://notione.vercel.app",t:{pt:"NotiOne",en:"NotiOne",de:"NotiOne"},
+{st:"live",cat:"app",h:265,ic:"note",u:"https://notione.vercel.app",t:{pt:"NotiOne",en:"NotiOne",de:"NotiOne"},
  d:{pt:"Aplicação de notas, desenvolvida com a ajuda de AI (Claude), que junta texto, código e escrita à mão na mesma página. Pode ser instalada no ecrã principal do telemóvel como uma app.",
     en:"A note-taking app, built with the help of AI (Claude), that combines typed text, code and handwriting on the same page. It can be installed on a phone's home screen like an app.",
     de:"Eine Notiz-App, mit Hilfe von KI (Claude) entwickelt, die Text, Code und Handschrift auf derselben Seite vereint. Sie lässt sich wie eine App auf dem Startbildschirm des Handys installieren."},
  tags:["AI","Web app","Notes","Vercel","Mobile"]},
-{st:"live",ic:"bear",u:"https://onde-esta-o-ursinho.vercel.app",t:{pt:"Onde está o Ursinho?",en:"Where's Teddy? (Onde está o Ursinho?)",de:"Wo ist der Teddy? (Onde está o Ursinho?)"},
+{st:"live",cat:"fam",h:38,ic:"bear",u:"https://onde-esta-o-ursinho.vercel.app",t:{pt:"Onde está o Ursinho?",en:"Where's Teddy? (Onde está o Ursinho?)",de:"Wo ist der Teddy? (Onde está o Ursinho?)"},
  d:{pt:"Guia ilustrado de um jogo de escondidas com um peluche, para um adulto brincar no chão com crianças de 1 e 2 anos, desenvolvido com a ajuda de AI (Claude). Tem missões por etapas, seletor de idade, variantes para tornar o jogo mais fácil ou mais desafiante, o papel de cada familiar, a lista de materiais e cuidados de segurança.",
     en:"An illustrated guide to a hide-and-seek game with a soft toy, for an adult to play on the floor with 1 and 2 year olds, built with the help of AI (Claude). It has step-by-step missions, an age selector, easier and harder variations, a role for each family member, a materials list and safety tips.",
     de:"Illustrierte Anleitung für ein Versteckspiel mit einem Kuscheltier, bei dem ein Erwachsener mit Kindern von 1 und 2 Jahren auf dem Boden spielt, mit Hilfe von KI (Claude) entwickelt. Mit Missionen Schritt für Schritt, Altersauswahl, leichteren und schwierigeren Varianten, einer Rolle für jedes Familienmitglied, Materialliste und Sicherheitshinweisen."},
  tags:["AI","Web design","Family","PT"]},
-{st:"live",ic:"tile",u:"https://segredo-dos-azulejos.vercel.app",t:{pt:"O segredo dos azulejos",en:"The Secret of the Tiles (O segredo dos azulejos)",de:"Das Geheimnis der Fliesen (O segredo dos azulejos)"},
+{st:"live",cat:"fam",h:212,ic:"tile",u:"https://segredo-dos-azulejos.vercel.app",t:{pt:"O segredo dos azulejos",en:"The Secret of the Tiles (O segredo dos azulejos)",de:"Das Geheimnis der Fliesen (O segredo dos azulejos)"},
  d:{pt:"Jogo de mistério e dedução para jogar em família, desenvolvido com a ajuda de AI (Claude). As equipas viram azulejos num mapa com coordenadas e resolvem contas de cabeça para desbloquear pistas, até descobrirem quem foi, onde se escondeu e quem ajudou. Joga-se com um dispositivo por equipa, ligados por um código do caso, ou passando um só telemóvel.",
     en:"A mystery and deduction game for families, built with the help of AI (Claude). Teams flip tiles on a coordinate map and solve mental maths to unlock clues until they work out who did it, where they hid and who helped. Play with one device per team, linked by a case code, or by passing one phone around.",
     de:"Ein Krimi- und Deduktionsspiel für die Familie, mit Hilfe von KI (Claude) entwickelt. Teams decken Fliesen auf einer Koordinatenkarte auf und lösen Kopfrechenaufgaben, um Hinweise freizuschalten, bis sie herausfinden, wer es war, wo er sich versteckt hat und wer geholfen hat. Gespielt wird mit einem Gerät pro Team, verbunden über einen Fallcode, oder mit einem herumgereichten Handy."},
@@ -427,10 +471,20 @@ function render(L){
     bear:'<svg viewBox="0 0 40 40"><g fill="none" stroke="var(--rose)" stroke-width="2.2"><circle cx="11" cy="11" r="4.5"/><circle cx="29" cy="11" r="4.5"/><circle cx="20" cy="22" r="11"/></g><circle cx="16" cy="20" r="1.6" fill="var(--rose)"/><circle cx="24" cy="20" r="1.6" fill="var(--rose)"/><ellipse cx="20" cy="26" rx="3" ry="2.2" fill="var(--rose)"/></svg>',
     tile:'<svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="2" fill="none" stroke="var(--rose)" stroke-width="2.2"/><path d="M20 6v28M6 20h28" stroke="var(--rose)" stroke-width="1.6"/><path d="M20 10l4 6-4 4-4-4zM20 30l4-6-4-4-4 4zM10 20l6-4 4 4-4 4zM30 20l-6-4-4 4 4 4z" fill="var(--rose)" opacity=".8"/></svg>',
     next:'<svg viewBox="0 0 40 40"><path d="M20 10v20M10 20h20" stroke="var(--mute)" stroke-width="3" stroke-linecap="round"/></svg>'};
-  const opp=[...document.querySelectorAll("#projList details")].map(d=>d.open);
-  $("projList").innerHTML=PROJ.map((p,i)=>`<details class="job pjd ${p.st}"${opp[i]?" open":""}><summary><div><span class="st">${esc(t[p.st])}</span></div>
-    <div class="jh"><span class="logo pico">${IC[p.ic||p.st]}</span><h3>${esc(p.t[L])}${p.tags.length?`<span>${esc(p.tags.join(" · "))}</span>`:""}</h3></div><span class="chev" aria-hidden="true"></span></summary>
-    <div class="jb"><div><p>${esc(p.d[L])}</p>${p.tags.length?`<div class="chips">${p.tags.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>`:""}${p.u?`<a class="btn" href="${esc(p.u)}" target="_blank" rel="noopener"><span>${esc(p.ic==="rx"?t.visit:t.open)}</span><small>↗</small></a>`:""}</div></div></details>`).join("");
+  const F=[["all",t.fAll],["app",t.fApp],["fam",t.fFam],["web",t.fWeb]];
+  const live=PROJ.filter(p=>p.u),soon=PROJ.filter(p=>!p.u);
+  const host=u=>/^https?:/.test(u)?new URL(u).hostname.replace(/^www\./,""):"maintiagocanedoproject.vercel.app/"+u.split("/")[0];
+  const card=(p,i)=>`<article class="pc${i===0?" big":""}" data-cat="${p.cat}" style="--h:${p.h}">
+    <a class="cov" href="${esc(p.u)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="bar"><i></i><i></i><i></i><b>${esc(host(p.u))}</b></span><span class="art">${IC[p.ic||"live"]}</span></a>
+    <div class="pb"><div class="pt"><span class="st">${esc(t.live)}</span><span class="cat">${esc((F.find(f=>f[0]===p.cat)||[])[1]||"")}</span></div>
+    <h3><a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.t[L])}</a></h3>
+    <p class="clamp" id="pd${i}">${esc(p.d[L])}</p><button type="button" class="more" aria-controls="pd${i}" aria-expanded="false">${esc(t.more)}</button>
+    <div class="chips">${p.tags.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>
+    <a class="go" href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.ic==="rx"||p.cat==="web"?t.visit:t.open)} <span aria-hidden="true">↗</span></a></div></article>`;
+  const cur=($("projList").dataset.f)||"all";
+  $("projList").innerHTML=`<div class="pf" role="group" aria-label="${esc(t.nProj)}">${F.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===cur}">${esc(l)} <small>${k==="all"?live.length:live.filter(p=>p.cat===k).length}</small></button>`).join("")}</div>
+    <div class="pg">${live.map(card).join("")}${soon.map(p=>`<article class="pc soon ${p.st}" data-cat="soon"><span class="art">${IC[p.st]}</span><div><span class="st">${esc(t[p.st])}</span><h3>${esc(p.t[L])}</h3><p>${esc(p.d[L])}</p></div></article>`).join("")}</div>`;
+  $("projList").dataset.f=cur;applyF(cur);
   $("hard").innerHTML=HARD.map(x=>`<span class="chip">${esc(x)}</span>`).join("");
   $("soft").innerHTML=SOFT[L].map(x=>`<span class="chip">${esc(x)}</span>`).join("");
   $("hob").innerHTML=HOB[L].map(x=>`<span class="chip">${esc(x)}</span>`).join("");
@@ -442,6 +496,8 @@ let L0="pt";
 try{L0=localStorage.getItem("lang")||""}catch(e){L0=""}
 if(!T[L0]){const n=(navigator.language||"pt").slice(0,2).toLowerCase();L0=T[n]?n:"en"}
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>render(b.dataset.l)));
+function applyF(f){const pl=$("projList");pl.dataset.f=f;pl.querySelectorAll(".pf button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));pl.querySelectorAll(".pc").forEach(c=>{c.hidden=!(f==="all"||c.dataset.cat===f||c.dataset.cat==="soon")});pl.querySelector(".pg").classList.toggle("filtered",f!=="all")}
+$("projList").addEventListener("click",e=>{const fb=e.target.closest(".pf button");if(fb){applyF(fb.dataset.f);return}const m=e.target.closest(".more");if(m){const p=document.getElementById(m.getAttribute("aria-controls"));const open=p.classList.toggle("open");m.setAttribute("aria-expanded",open);m.textContent=T[document.documentElement.lang][open?"less":"more"]}});
 $("yr").textContent=now.getFullYear();
 $("tagline").innerHTML=TAG.map(x=>`<span>${esc(x)}</span>`).join("");
 render(L0);
