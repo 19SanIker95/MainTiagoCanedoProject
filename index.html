@@ -624,7 +624,7 @@ function render(L){
   const F=[["all",t.fAll],["app",t.fApp],["fam",t.fFam],["web",t.fWeb],["book",t.fBook]];
   const live=PROJ.filter(p=>p.u),soon=PROJ.filter(p=>!p.u);
   const card=(p,i)=>`<article class="pc" data-cat="${p.cat}" style="--h:${p.h}"><div class="pi">
-    <a class="cov" href="${esc(p.u)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="shot" src="https://s.wordpress.com/mshots/v1/${encodeURIComponent(/^https?:/.test(p.u)?p.u:"https://maintiagocanedoproject.vercel.app/"+p.u)}?w=1200&h=750" alt="" loading="lazy" onerror="this.remove()"><span class="art">${IC[p.ic||"live"]}</span></a>
+    <a class="cov" href="${esc(p.u)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="shot" src="shots/${p.ic||"finance"}.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="art">${IC[p.ic||"live"]}</span></a>
     <div class="pb"><div class="pt"><span class="st">${esc(t.live)}</span><span class="cat">${esc((F.find(f=>f[0]===p.cat)||[])[1]||"")}</span></div>
     <h3><a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.t[L])}</a></h3>
     <div class="px"><div><p>${esc(p.d[L])}</p>
