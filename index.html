@@ -8,6 +8,19 @@
 <link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="theme-color" content="#1a0f1f">
+<link rel="canonical" href="https://maintiagocanedoproject.vercel.app/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://maintiagocanedoproject.vercel.app/">
+<meta property="og:title" content="Tiago Canedo, Professional Technical Expert">
+<meta property="og:description" content="MFT | Middleware | Monitoring | SysAdmin | IT Support | IT Consultant | Cybersecurity. CV in Portuguese, English and German.">
+<meta property="og:image" content="https://maintiagocanedoproject.vercel.app/icons/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tiago Canedo, Professional Technical Expert">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://maintiagocanedoproject.vercel.app/icons/og.png">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 <title>Tiago Canedo</title>
 <meta name="description" content="Tiago Canedo, IT support, middleware operations and cybersecurity. CV in Portuguese, English and German.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -226,6 +239,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 #jobs .job::details-content{block-size:0;overflow:hidden;transition:block-size .4s cubic-bezier(.2,.7,.2,1),content-visibility .4s allow-discrete}
 #jobs .job[open]::details-content{block-size:auto}
 @media(prefers-reduced-motion:reduce){#jobs .job::details-content{transition:none}}
+.about{max-width:46em;margin:18px 0 0;font-size:clamp(16px,1.35vw,18px);line-height:1.6;color:var(--ink);opacity:.9}
+.cvdl{display:inline-flex;align-items:center;gap:8px;margin-top:18px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--rose);color:#1a0f1f;font-weight:600;font-size:15px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.cvdl svg{width:18px;height:18px}
+.cvdl:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px var(--rose)}
+.cov .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.04);transition:opacity .45s,transform .6s;z-index:2}
+.pc:not(.soon) .cov{transition:height .35s cubic-bezier(.2,.7,.2,1)}
+.pc:hover .cov,.pc:focus-within .cov,.pc.x .cov{height:190px}
+.pc:hover .cov .shot,.pc:focus-within .cov .shot,.pc.x .cov .shot{opacity:1;transform:none}
 /* section pages */
 .links a:not([href="#contact"]){display:none}
 #panels{position:relative;background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -258,7 +279,56 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .reveal.on{opacity:1;transform:none}
 @media(max-width:560px){.pager .lbl{display:none}.pager button{padding:0 16px}}
 @media(prefers-reduced-motion:reduce){.panel.in,.panel.out,.panel.in .wrap>*{animation:none!important}.pind{transition:none}.reveal{opacity:1;transform:none;transition:none}}
-@media print{.ptabs-wrap,.pager{display:none}.panel[hidden]{display:block}}
+@media print{
+@page{size:A4;margin:12mm 13mm}
+:root{--bg:#fff;--bg2:#fff;--panel:#fff;--line:#d9d0de;--ink:#1a0f1f;--mute:#4f4458;--rose:#c2185b;--dusk:#6d5a8a}
+html,body{background:#fff!important;color:var(--ink);font-size:10pt;line-height:1.45}
+*{animation:none!important;transition:none!important}
+nav,.ptabs-wrap,.pager,.pf,.chev,.go,.cov,.pc.soon,.tl,footer,.cvdl,#cvdl2,.status .dot{display:none!important}
+.band{padding:0!important;margin:0 0 5mm}
+.wrap{max-width:none}
+#panels{background:none;border:0}
+.panel,.panel[hidden]{display:block!important;min-height:0}
+.panel .wrap>*{opacity:1!important;transform:none!important}
+h2{font-size:17pt;font-weight:500;color:var(--ink);border-bottom:1.5pt solid var(--rose);padding-bottom:2mm;margin-top:3mm}
+.sec-h{display:block;margin-bottom:3mm}.sec-h p{display:none}
+.name{font-size:30pt;font-weight:500}
+.name br{display:none}
+.hero{grid-template-columns:1fr auto;gap:6mm;align-items:start}
+.photo{width:30mm;box-shadow:none;border:1pt solid var(--line)}
+.role{font-size:10.5pt;margin-top:2mm}
+.about{font-size:10pt;margin-top:3mm;opacity:1}
+.facts{margin-top:3mm}.facts li,.chip{padding:1px 7px;font-size:8.5pt;border-color:var(--line);color:var(--mute)}
+.job{break-inside:avoid}
+.job summary{padding:2.5mm 0;gap:2mm 8mm}
+.job .when{font-size:11pt}
+.job h3{font-size:11pt}
+.job .logo,.logo{width:22px!important;height:22px!important}
+.jb{padding:0 0 3mm}
+.job::details-content{block-size:auto!important;content-visibility:visible!important}
+.chips{gap:3px}
+.pg{grid-template-columns:1fr 1fr;gap:3mm}
+.pc:not(.soon){height:auto;break-inside:avoid}
+.pi{position:static;border:1pt solid var(--line);border-radius:6px;transform:none!important;box-shadow:none!important;min-height:0}
+.pb{padding:2.5mm 3mm;gap:1.5mm}
+.pc .st{display:none}
+.pc .cat{font-size:8pt}
+.pc:not(.soon) h3{font-size:10.5pt;-webkit-line-clamp:unset;display:block}
+.pc h3 a{color:var(--ink)}
+.pc h3 a::after{content:" \2197";color:var(--rose)}
+.px{grid-template-rows:1fr!important;opacity:1!important}
+.px p{font-size:8.5pt;color:var(--mute)}
+.pc .chip{font-size:7.5pt;background:none;border:1pt solid var(--line)}
+.edu,.certs,.cols{gap:3mm}
+.edu>*,.certs>*,.card{break-inside:avoid;background:none!important;border:1pt solid var(--line)!important;box-shadow:none!important;padding:3mm!important}
+#contact .wrap{display:block}
+#contact h2{font-size:14pt}
+#contact .role{display:none}
+.cta{flex-direction:row;flex-wrap:wrap;gap:3mm;margin-top:2mm}
+.btn,.btn.ghost{min-height:0;padding:1.5mm 3mm;background:none;border:1pt solid var(--line);color:var(--ink);border-radius:5px}
+.reveal{opacity:1!important;transform:none!important}
+a{color:var(--ink)}
+}
 </style>
 </head>
 <body>
@@ -277,11 +347,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     <div>
       <h1 class="name">Tiago<br>Canedo</h1>
       <p class="role tags" id="tagline"></p>
+      <p class="about" data-i="about"></p>
       <div class="status"><span class="dot"></span><span data-i="status">Atualmente na 7PRINCIPLES</span></div>
       <ul class="facts">
         <li data-i="loc">Esmoriz, Aveiro, Portugal</li>
         <li id="age"></li>
       </ul>
+      <a class="cvdl" id="cvdl" href="cv/Tiago-Canedo-CV-PT.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i="cvdl">Descarregar CV (PDF)</span></a>
     </div>
     <div class="photo"><img src="photo.webp" alt="Tiago Canedo" width="360" height="360"></div>
   </div>
@@ -332,6 +404,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   <div class="cta">
     <a class="btn" href="mailto:tiagomachadocanedo@gmail.com"><span data-i="email">Email</span><small>tiagomachadocanedo@gmail.com</small></a>
     <a class="btn ghost" href="https://www.linkedin.com/in/tiago-canedo-4309731b4/" target="_blank" rel="noopener"><span>LinkedIn</span><small>tiago-canedo-4309731b4 ↗</small></a>
+    <a class="btn ghost" id="cvdl2" href="cv/Tiago-Canedo-CV-PT.pdf" download><span data-i="cvdl">Descarregar CV (PDF)</span><small>PDF ↓</small></a>
     <a class="btn ghost" href="https://github.com/19SanIker95" target="_blank" rel="noopener"><span>GitHub</span><small>19SanIker95 ↗</small></a>
   </div>
 </div></section>
@@ -343,7 +416,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 const T={
 pt:{pPrev:"Anterior",pNext:"Seguinte",nExp:"Experiência",nEdu:"Formação",nCert:"Certificados e workshops",nSkills:"Competências",nContact:"Contacto",
 role:"Especialista técnico em suporte de TI, operações de middleware e transferência gerida de ficheiros, com foco em cibersegurança.",
-status:"Atualmente na 7PRINCIPLES",loc:"Esmoriz, Aveiro, Portugal",lic:"Carta de condução B1",age:n=>n+" anos",tlTitle:"Percurso de 2015 até hoje",kWork:"Trabalho",kEdu:"Formação",kCert:"Certificados e workshops",
+about:"Especialista técnico em operações de TI desde 2020. Garanto que sistemas críticos funcionam sem falhas: transferências de dados (MFT), middleware e monitorização para clientes do setor financeiro, como o Mercedes-Benz Bank. Tenho um mestrado em cibersegurança e uso AI para criar as minhas próprias aplicações. Procuro desafios onde possa juntar operações, segurança e automação.",cvdl:"Descarregar CV (PDF)",status:"Atualmente na 7PRINCIPLES",loc:"Esmoriz, Aveiro, Portugal",lic:"Carta de condução B1",age:n=>n+" anos",tlTitle:"Percurso de 2015 até hoje",kWork:"Trabalho",kEdu:"Formação",kCert:"Certificados e workshops",
 expIntro:"Operações de TI desde 2020: monitorização, gestão de incidentes segundo ITIL e transferências de dados críticas para clientes do setor financeiro.",
 eduIntro:"Da engenharia de software ao mestrado em cibersegurança, com as unidades curriculares e módulos de cada curso.",certIntro:"O que aprendi em cada curso. Os percursos TryHackMe foram feitos no Cybersecurity Interest Group da 7PRINCIPLES.",nProj:"Projetos",projIntro:"Projetos feitos com AI, os que estão em curso e espaço para o que vem a seguir.",wip:"Em desenvolvimento",fAll:"Todos",fApp:"Aplicações",fFam:"Jogos e família",fWeb:"Sites",fBook:"E-books",readBook:"Abrir o e-book",more:"Ler mais",less:"Ler menos",live:"Online",open:"Abrir a aplicação",visit:"Ver o site",next:"Em breve",units:"Unidades curriculares",mods:"Módulos",
 hard:"Competências técnicas",soft:"Competências pessoais",hobbies:"Interesses",langs:"Línguas",cTitle:"Vamos conversar",
@@ -353,7 +426,7 @@ mo:n=>n<12?n+(n==1?" mês":" meses"):(()=>{const y=Math.floor(n/12),m=n%12;retur
 lv:{Native:"Nativo"},lang:{pt:"Português",en:"Inglês",es:"Espanhol"}},
 en:{pPrev:"Previous",pNext:"Next",nExp:"Experience",nEdu:"Education",nCert:"Certificates & workshops",nSkills:"Skills",nContact:"Contact",
 role:"Technical expert in IT support, middleware operations and managed file transfer, with a focus on cybersecurity.",
-status:"Currently at 7PRINCIPLES",loc:"Esmoriz, Aveiro, Portugal",lic:"Driving licence B1",age:n=>n+" years old",tlTitle:"Path from 2015 to today",kWork:"Work",kEdu:"Education",kCert:"Certificates & workshops",
+about:"Technical expert in IT operations since 2020. I keep business-critical systems running: managed file transfers (MFT), middleware and monitoring for financial-sector clients such as Mercedes-Benz Bank. I hold a master's in cybersecurity and use AI to build my own applications. I am looking for challenges that bring together operations, security and automation.",cvdl:"Download CV (PDF)",status:"Currently at 7PRINCIPLES",loc:"Esmoriz, Aveiro, Portugal",lic:"Driving licence B1",age:n=>n+" years old",tlTitle:"Path from 2015 to today",kWork:"Work",kEdu:"Education",kCert:"Certificates & workshops",
 expIntro:"IT operations since 2020: monitoring, ITIL incident management and business-critical data transfers for financial-sector clients.",
 eduIntro:"From software engineering to a master's in cybersecurity, with the subjects and modules of each course.",certIntro:"What each course covered. The TryHackMe paths were completed in the 7PRINCIPLES Cybersecurity Interest Group.",nProj:"Projects",projIntro:"Projects built with AI, those in progress, and room for what comes next.",wip:"In progress",fAll:"All",fApp:"Apps",fFam:"Games & family",fWeb:"Websites",fBook:"E-books",readBook:"Open the e-book",more:"Read more",less:"Read less",live:"Live",open:"Open the app",visit:"Visit the site",next:"Coming soon",units:"Subjects",mods:"Modules",
 hard:"Hard skills",soft:"Soft skills",hobbies:"Interests",langs:"Languages",cTitle:"Let's talk",
@@ -363,7 +436,7 @@ mo:n=>{const y=Math.floor(n/12),m=n%12,p=(k,w)=>k+" "+w+(k==1?"":"s");return y?p
 lv:{Native:"Native"},lang:{pt:"Portuguese",en:"English",es:"Spanish"}},
 de:{pPrev:"Zurück",pNext:"Weiter",nExp:"Berufserfahrung",nEdu:"Ausbildung",nCert:"Zertifikate & Workshops",nSkills:"Kompetenzen",nContact:"Kontakt",
 role:"Technischer Experte für IT-Support, Middleware-Betrieb und Managed File Transfer mit Schwerpunkt Cybersicherheit.",
-status:"Derzeit bei 7PRINCIPLES",loc:"Esmoriz, Aveiro, Portugal",lic:"Führerschein B1",age:n=>n+" Jahre",tlTitle:"Werdegang von 2015 bis heute",kWork:"Beruf",kEdu:"Ausbildung",kCert:"Zertifikate & Workshops",
+about:"Technischer Experte für IT-Betrieb seit 2020. Ich sorge dafür, dass geschäftskritische Systeme reibungslos laufen: Managed File Transfer (MFT), Middleware und Monitoring für Kunden aus dem Finanzsektor wie die Mercedes-Benz Bank. Ich habe einen Master in Cybersicherheit und entwickle mit KI eigene Anwendungen. Ich suche Herausforderungen, die Betrieb, Sicherheit und Automatisierung verbinden.",cvdl:"Lebenslauf herunterladen (PDF)",status:"Derzeit bei 7PRINCIPLES",loc:"Esmoriz, Aveiro, Portugal",lic:"Führerschein B1",age:n=>n+" Jahre",tlTitle:"Werdegang von 2015 bis heute",kWork:"Beruf",kEdu:"Ausbildung",kCert:"Zertifikate & Workshops",
 expIntro:"IT-Betrieb seit 2020: Monitoring, Incident Management nach ITIL und geschäftskritische Datentransfers für Kunden aus dem Finanzsektor.",
 eduIntro:"Vom Software-Engineering-Studium zum Master in Cybersicherheit, mit den Fächern und Modulen jedes Kurses.",certIntro:"Was jeder Kurs vermittelt hat. Die TryHackMe-Lernpfade wurden in der Cybersecurity Interest Group von 7PRINCIPLES absolviert.",nProj:"Projekte",projIntro:"Mit KI gebaute Projekte, laufende Arbeiten und Platz für das, was als Nächstes kommt.",wip:"In Arbeit",fAll:"Alle",fApp:"Apps",fFam:"Spiele & Familie",fWeb:"Websites",fBook:"E-Books",readBook:"E-Book öffnen",more:"Mehr lesen",less:"Weniger",live:"Online",open:"App öffnen",visit:"Website ansehen",next:"Demnächst",units:"Fächer",mods:"Module",
 hard:"Fachkompetenzen",soft:"Soziale Kompetenzen",hobbies:"Interessen",langs:"Sprachen",cTitle:"Lassen Sie uns sprechen",
@@ -505,6 +578,7 @@ function render(L){
   const t=T[L];
   document.documentElement.lang=L;
   {const b=new Date(1995,2,4);let a=now.getFullYear()-b.getFullYear();if(now.getMonth()<b.getMonth()||(now.getMonth()===b.getMonth()&&now.getDate()<b.getDate()))a--;$("age").textContent=t.age(a);}
+  ["cvdl","cvdl2"].forEach(id=>{const a=$(id);if(a)a.href="cv/Tiago-Canedo-CV-"+L.toUpperCase()+".pdf"});
   document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(typeof t[k]==="string")el.textContent=t[k]});
   document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
   let gl="";for(let y=2016;y*12<=S1;y++)gl+=`<span class="gl" style="left:${pc(y*12)}%"></span>`;
@@ -550,7 +624,7 @@ function render(L){
   const F=[["all",t.fAll],["app",t.fApp],["fam",t.fFam],["web",t.fWeb],["book",t.fBook]];
   const live=PROJ.filter(p=>p.u),soon=PROJ.filter(p=>!p.u);
   const card=(p,i)=>`<article class="pc" data-cat="${p.cat}" style="--h:${p.h}"><div class="pi">
-    <a class="cov" href="${esc(p.u)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="art">${IC[p.ic||"live"]}</span></a>
+    <a class="cov" href="${esc(p.u)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="shot" src="https://s.wordpress.com/mshots/v1/${encodeURIComponent(/^https?:/.test(p.u)?p.u:"https://maintiagocanedoproject.vercel.app/"+p.u)}?w=1200&h=750" alt="" loading="lazy" onerror="this.remove()"><span class="art">${IC[p.ic||"live"]}</span></a>
     <div class="pb"><div class="pt"><span class="st">${esc(t.live)}</span><span class="cat">${esc((F.find(f=>f[0]===p.cat)||[])[1]||"")}</span></div>
     <h3><a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.t[L])}</a></h3>
     <div class="px"><div><p>${esc(p.d[L])}</p>
@@ -575,7 +649,8 @@ if(matchMedia("(hover:hover)").matches){const jl=$("jobs");let tm=null;
   jl.addEventListener("mouseover",e=>{const d=e.target.closest("details.job");if(!d||d.open)return;clearTimeout(tm);tm=setTimeout(()=>{if(d.matches(":hover")&&!d.open){let n=d.nextElementSibling;while(n){if(n.dataset.auto){n.open=false;delete n.dataset.auto}n=n.nextElementSibling}d.dataset.auto="1";d.open=true}},140)});
   jl.addEventListener("mouseleave",()=>{clearTimeout(tm);jl.querySelectorAll("details.job[data-auto]").forEach(d=>{d.open=false;delete d.dataset.auto})});
   jl.addEventListener("click",e=>{const sm=e.target.closest("summary");if(!sm)return;const d=sm.parentElement;if(d.dataset.auto){e.preventDefault();delete d.dataset.auto}});}
-const PANELS=["exp","proj","edu","cert","skills"];let curP=null,busy=false;
+const PANELS=["exp","proj","edu","cert","skills"];
+addEventListener("beforeprint",()=>document.querySelectorAll("details.job:not([open])").forEach(d=>{d.open=true;d.dataset.pr="1"}));addEventListener("afterprint",()=>document.querySelectorAll("details[data-pr]").forEach(d=>{d.open=false;delete d.dataset.pr}));let curP=null,busy=false;
 function placeInd(){const b=document.querySelector('.ptabs [aria-selected=true]');const ind=document.querySelector(".pind");if(!b||!ind)return;const tb=b.parentElement;if(b.offsetLeft<tb.scrollLeft||b.offsetLeft+b.offsetWidth>tb.scrollLeft+tb.clientWidth)tb.scrollTo({left:b.offsetLeft-16,behavior:"smooth"});ind.style.width=b.offsetWidth+"px";ind.style.transform=`translateX(${b.offsetLeft}px)`;}
 function updPager(){const i=PANELS.indexOf(curP),t=T[document.documentElement.lang]||T.pt;const pv=document.querySelector(".pg-prev"),nx=document.querySelector(".pg-next");pv.hidden=i===0;nx.hidden=i===PANELS.length-1;pv.querySelector(".lbl").textContent=i>0?t[["nExp","nProj","nEdu","nCert","nSkills"][i-1]]:"";nx.querySelector(".lbl").textContent=i<PANELS.length-1?t[["nExp","nProj","nEdu","nCert","nSkills"][i+1]]:"";document.querySelector(".pg-count").textContent=String(i+1).padStart(2,"0")+" / "+String(PANELS.length).padStart(2,"0");}
 function showP(id,opts={}){if(!PANELS.includes(id)||busy)return;const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;const prev=curP?$(curP):null,next=$(id),back=curP&&PANELS.indexOf(id)<PANELS.indexOf(curP);
@@ -600,6 +675,7 @@ $("projList").addEventListener("click",e=>{const fb=e.target.closest(".pf button
 $("yr").textContent=now.getFullYear();
 $("tagline").innerHTML=TAG.map(x=>`<span>${esc(x)}</span>`).join("");
 render(L0);
+window.__cv={T,JOBS,EDU,CERTS,PROJ,HARD,SOFT,LANGS,TAG,M,fmt,esc};
 }
 </script>
 </body>
