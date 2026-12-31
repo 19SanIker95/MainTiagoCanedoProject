@@ -222,6 +222,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 @media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.sec-h,.contact{grid-template-columns:minmax(0,1fr)}.job summary{grid-template-columns:minmax(0,1fr) 44px}.job summary .when{grid-column:1/-1}.job summary .jh{grid-column:1}.jb{grid-template-columns:minmax(0,1fr)}.jb>div{grid-column:1}}
 @media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.photo{order:-1;width:120px}.links{display:none}.tl{--lw:112px}.row .lbl{font-size:13px}.ticks span:nth-child(even){display:none}.tk{padding-left:56px}.tk::before{left:18px}}
 @media(prefers-reduced-motion:reduce){.chev{transition:none}.pj.wip .st::before{animation:none}.pk{animation:none;left:auto;right:4px}html{scroll-behavior:auto}}
+:root{interpolate-size:allow-keywords}
+#jobs .job::details-content{block-size:0;overflow:hidden;transition:block-size .4s cubic-bezier(.2,.7,.2,1),content-visibility .4s allow-discrete}
+#jobs .job[open]::details-content{block-size:auto}
+@media(prefers-reduced-motion:reduce){#jobs .job::details-content{transition:none}}
 /* section pages */
 .links a:not([href="#contact"]){display:none}
 #panels{position:relative;background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -341,7 +345,7 @@ pt:{pPrev:"Anterior",pNext:"Seguinte",nExp:"Experiência",nEdu:"Formação",nCer
 role:"Especialista técnico em suporte de TI, operações de middleware e transferência gerida de ficheiros, com foco em cibersegurança.",
 status:"Atualmente na 7PRINCIPLES",loc:"Esmoriz, Aveiro, Portugal",lic:"Carta de condução B1",age:n=>n+" anos",tlTitle:"Percurso de 2015 até hoje",kWork:"Trabalho",kEdu:"Formação",kCert:"Certificados e workshops",
 expIntro:"Operações de TI desde 2020: monitorização, gestão de incidentes segundo ITIL e transferências de dados críticas para clientes do setor financeiro.",
-eduIntro:"Da engenharia de software ao mestrado em cibersegurança, com as unidades curriculares e módulos de cada curso.",certIntro:"O que aprendi em cada curso. Os percursos TryHackMe foram feitos no Cybersecurity Interest Group da 7PRINCIPLES.",nProj:"Projetos",projIntro:"Projetos feitos com AI, os que estão em curso e espaço para o que vem a seguir.",wip:"Em desenvolvimento",fAll:"Todos",fApp:"Aplicações",fFam:"Jogos e família",fWeb:"Sites",more:"Ler mais",less:"Ler menos",live:"Online",open:"Abrir a aplicação",visit:"Ver o site",next:"Em breve",units:"Unidades curriculares",mods:"Módulos",
+eduIntro:"Da engenharia de software ao mestrado em cibersegurança, com as unidades curriculares e módulos de cada curso.",certIntro:"O que aprendi em cada curso. Os percursos TryHackMe foram feitos no Cybersecurity Interest Group da 7PRINCIPLES.",nProj:"Projetos",projIntro:"Projetos feitos com AI, os que estão em curso e espaço para o que vem a seguir.",wip:"Em desenvolvimento",fAll:"Todos",fApp:"Aplicações",fFam:"Jogos e família",fWeb:"Sites",fBook:"E-books",readBook:"Abrir o e-book",more:"Ler mais",less:"Ler menos",live:"Online",open:"Abrir a aplicação",visit:"Ver o site",next:"Em breve",units:"Unidades curriculares",mods:"Módulos",
 hard:"Competências técnicas",soft:"Competências pessoais",hobbies:"Interesses",langs:"Línguas",cTitle:"Vamos conversar",
 cText:"Disponível para conversar sobre operações de TI, middleware e cibersegurança.",email:"Email",present:"Presente",now:"hoje",
 ft:"Tempo inteiro",tools:"Ferramentas principais",verify:"Verificar credencial ↗",work:"Trabalho",study:"Formação",certs:"Certificados",
@@ -351,7 +355,7 @@ en:{pPrev:"Previous",pNext:"Next",nExp:"Experience",nEdu:"Education",nCert:"Cert
 role:"Technical expert in IT support, middleware operations and managed file transfer, with a focus on cybersecurity.",
 status:"Currently at 7PRINCIPLES",loc:"Esmoriz, Aveiro, Portugal",lic:"Driving licence B1",age:n=>n+" years old",tlTitle:"Path from 2015 to today",kWork:"Work",kEdu:"Education",kCert:"Certificates & workshops",
 expIntro:"IT operations since 2020: monitoring, ITIL incident management and business-critical data transfers for financial-sector clients.",
-eduIntro:"From software engineering to a master's in cybersecurity, with the subjects and modules of each course.",certIntro:"What each course covered. The TryHackMe paths were completed in the 7PRINCIPLES Cybersecurity Interest Group.",nProj:"Projects",projIntro:"Projects built with AI, those in progress, and room for what comes next.",wip:"In progress",fAll:"All",fApp:"Apps",fFam:"Games & family",fWeb:"Websites",more:"Read more",less:"Read less",live:"Live",open:"Open the app",visit:"Visit the site",next:"Coming soon",units:"Subjects",mods:"Modules",
+eduIntro:"From software engineering to a master's in cybersecurity, with the subjects and modules of each course.",certIntro:"What each course covered. The TryHackMe paths were completed in the 7PRINCIPLES Cybersecurity Interest Group.",nProj:"Projects",projIntro:"Projects built with AI, those in progress, and room for what comes next.",wip:"In progress",fAll:"All",fApp:"Apps",fFam:"Games & family",fWeb:"Websites",fBook:"E-books",readBook:"Open the e-book",more:"Read more",less:"Read less",live:"Live",open:"Open the app",visit:"Visit the site",next:"Coming soon",units:"Subjects",mods:"Modules",
 hard:"Hard skills",soft:"Soft skills",hobbies:"Interests",langs:"Languages",cTitle:"Let's talk",
 cText:"Happy to talk about IT operations, middleware and cybersecurity.",email:"Email",present:"Present",now:"today",
 ft:"Full time",tools:"Main tools",verify:"Verify credential ↗",work:"Work",study:"Education",certs:"Certificates",
@@ -361,7 +365,7 @@ de:{pPrev:"Zurück",pNext:"Weiter",nExp:"Berufserfahrung",nEdu:"Ausbildung",nCer
 role:"Technischer Experte für IT-Support, Middleware-Betrieb und Managed File Transfer mit Schwerpunkt Cybersicherheit.",
 status:"Derzeit bei 7PRINCIPLES",loc:"Esmoriz, Aveiro, Portugal",lic:"Führerschein B1",age:n=>n+" Jahre",tlTitle:"Werdegang von 2015 bis heute",kWork:"Beruf",kEdu:"Ausbildung",kCert:"Zertifikate & Workshops",
 expIntro:"IT-Betrieb seit 2020: Monitoring, Incident Management nach ITIL und geschäftskritische Datentransfers für Kunden aus dem Finanzsektor.",
-eduIntro:"Vom Software-Engineering-Studium zum Master in Cybersicherheit, mit den Fächern und Modulen jedes Kurses.",certIntro:"Was jeder Kurs vermittelt hat. Die TryHackMe-Lernpfade wurden in der Cybersecurity Interest Group von 7PRINCIPLES absolviert.",nProj:"Projekte",projIntro:"Mit KI gebaute Projekte, laufende Arbeiten und Platz für das, was als Nächstes kommt.",wip:"In Arbeit",fAll:"Alle",fApp:"Apps",fFam:"Spiele & Familie",fWeb:"Websites",more:"Mehr lesen",less:"Weniger",live:"Online",open:"App öffnen",visit:"Website ansehen",next:"Demnächst",units:"Fächer",mods:"Module",
+eduIntro:"Vom Software-Engineering-Studium zum Master in Cybersicherheit, mit den Fächern und Modulen jedes Kurses.",certIntro:"Was jeder Kurs vermittelt hat. Die TryHackMe-Lernpfade wurden in der Cybersecurity Interest Group von 7PRINCIPLES absolviert.",nProj:"Projekte",projIntro:"Mit KI gebaute Projekte, laufende Arbeiten und Platz für das, was als Nächstes kommt.",wip:"In Arbeit",fAll:"Alle",fApp:"Apps",fFam:"Spiele & Familie",fWeb:"Websites",fBook:"E-Books",readBook:"E-Book öffnen",more:"Mehr lesen",less:"Weniger",live:"Online",open:"App öffnen",visit:"Website ansehen",next:"Demnächst",units:"Fächer",mods:"Module",
 hard:"Fachkompetenzen",soft:"Soziale Kompetenzen",hobbies:"Interessen",langs:"Sprachen",cTitle:"Lassen Sie uns sprechen",
 cText:"Gerne im Austausch über IT-Betrieb, Middleware und Cybersicherheit.",email:"E-Mail",present:"Heute",now:"heute",
 ft:"Vollzeit",tools:"Wichtigste Tools",verify:"Nachweis prüfen ↗",work:"Beruf",study:"Ausbildung",certs:"Zertifikate",
@@ -445,7 +449,7 @@ const PROJ=[
     en:"A website prototype for a neighbourhood pharmacy, built with the help of AI (Claude): live opening status and hours, a catalogue of health services with online booking, medicine reservations, health and prevention content, on-duty pharmacies and contacts. Uses fictional data.",
     de:"Website-Prototyp für eine Stadtteilapotheke, mit Hilfe von KI (Claude) entwickelt: aktueller Öffnungsstatus und Zeiten, Katalog von Gesundheitsleistungen mit Online-Terminbuchung, Medikamentenreservierung, Inhalte zu Gesundheit und Vorsorge, Notdienstapotheken und Kontakt. Mit fiktiven Daten."},
  tags:["AI","Web design","Prototype","Vercel"]},
-{st:"live",cat:"web",h:20,ic:"bk",u:"livro-digital/index.html",t:{pt:"Livro digital com voucher escondido",en:"Digital gift book with a hidden voucher",de:"Digitales Geschenkbuch mit verstecktem Gutschein"},
+{st:"live",cat:"book",h:20,ic:"bk",u:"livro-digital/index.html",t:{pt:"Livro digital com voucher escondido",en:"Digital gift book with a hidden voucher",de:"Digitales Geschenkbuch mit verstecktem Gutschein"},
  d:{pt:"Livro digital para oferecer um presente, desenvolvido com a ajuda de AI (Claude). As páginas folheiam-se com o dedo, com o rato ou com o teclado, com música e adaptação a telemóvel e computador. No fim, o voucher está cifrado na página (AES-GCM, com chave PBKDF2 gerada no browser) e só aparece com a resposta certa a uma pergunta. Esta demonstração, em português, usa dados fictícios: a resposta é \"convidado\".",
     en:"A digital book for giving a present, built with the help of AI (Claude). Pages turn by touch, mouse or keyboard, with music and layouts for phone and desktop. At the end, the voucher is encrypted in the page (AES-GCM, with a PBKDF2 key derived in the browser) and only appears with the right answer to a question. This demo is in Portuguese and uses fictional data: the answer is \"convidado\".",
     de:"Ein digitales Buch zum Verschenken, mit Hilfe von KI (Claude) entwickelt. Die Seiten lassen sich per Finger, Maus oder Tastatur umblättern, mit Musik und Layouts für Handy und Desktop. Am Ende ist der Gutschein in der Seite verschlüsselt (AES-GCM, mit im Browser abgeleitetem PBKDF2-Schlüssel) und erscheint nur mit der richtigen Antwort auf eine Frage. Diese Demo ist auf Portugiesisch und nutzt fiktive Daten: Die Antwort lautet \"convidado\"."},
@@ -543,7 +547,7 @@ function render(L){
     bear:'<svg viewBox="0 0 40 40"><g fill="none" stroke="var(--rose)" stroke-width="2.2"><circle cx="11" cy="11" r="4.5"/><circle cx="29" cy="11" r="4.5"/><circle cx="20" cy="22" r="11"/></g><circle cx="16" cy="20" r="1.6" fill="var(--rose)"/><circle cx="24" cy="20" r="1.6" fill="var(--rose)"/><ellipse cx="20" cy="26" rx="3" ry="2.2" fill="var(--rose)"/></svg>',
     tile:'<svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="2" fill="none" stroke="var(--rose)" stroke-width="2.2"/><path d="M20 6v28M6 20h28" stroke="var(--rose)" stroke-width="1.6"/><path d="M20 10l4 6-4 4-4-4zM20 30l4-6-4-4-4 4zM10 20l6-4 4 4-4 4zM30 20l-6-4-4 4 4 4z" fill="var(--rose)" opacity=".8"/></svg>',
     next:'<svg viewBox="0 0 40 40"><path d="M20 10v20M10 20h20" stroke="var(--mute)" stroke-width="3" stroke-linecap="round"/></svg>'};
-  const F=[["all",t.fAll],["app",t.fApp],["fam",t.fFam],["web",t.fWeb]];
+  const F=[["all",t.fAll],["app",t.fApp],["fam",t.fFam],["web",t.fWeb],["book",t.fBook]];
   const live=PROJ.filter(p=>p.u),soon=PROJ.filter(p=>!p.u);
   const card=(p,i)=>`<article class="pc" data-cat="${p.cat}" style="--h:${p.h}"><div class="pi">
     <a class="cov" href="${esc(p.u)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="art">${IC[p.ic||"live"]}</span></a>
@@ -551,7 +555,7 @@ function render(L){
     <h3><a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.t[L])}</a></h3>
     <div class="px"><div><p>${esc(p.d[L])}</p>
     <div class="chips">${p.tags.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>
-    <a class="go" href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.ic==="rx"||p.cat==="web"?t.visit:t.open)} <span aria-hidden="true">↗</span></a></div></div></div></div></article>`;
+    <a class="go" href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.cat==="book"?t.readBook:p.cat==="web"?t.visit:t.open)} <span aria-hidden="true">↗</span></a></div></div></div></div></article>`;
   const cur=($("projList").dataset.f)||"all";
   $("projList").innerHTML=`<div class="pf" role="group" aria-label="${esc(t.nProj)}">${F.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===cur}">${esc(l)} <small>${k==="all"?live.length:live.filter(p=>p.cat===k).length}</small></button>`).join("")}</div>
     <div class="pg">${live.map(card).join("")}${soon.map(p=>`<article class="pc soon ${p.st}" data-cat="soon"><span class="art">${IC[p.st]}</span><div><span class="st">${esc(t[p.st])}</span><h3>${esc(p.t[L])}</h3><p>${esc(p.d[L])}</p></div></article>`).join("")}</div>`;
@@ -567,6 +571,10 @@ let L0="pt";
 try{L0=localStorage.getItem("lang")||""}catch(e){L0=""}
 if(!T[L0]){const n=(navigator.language||"pt").slice(0,2).toLowerCase();L0=T[n]?n:"en"}
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>render(b.dataset.l)));
+if(matchMedia("(hover:hover)").matches){const jl=$("jobs");let tm=null;
+  jl.addEventListener("mouseover",e=>{const d=e.target.closest("details.job");if(!d||d.open)return;clearTimeout(tm);tm=setTimeout(()=>{if(d.matches(":hover")&&!d.open){let n=d.nextElementSibling;while(n){if(n.dataset.auto){n.open=false;delete n.dataset.auto}n=n.nextElementSibling}d.dataset.auto="1";d.open=true}},140)});
+  jl.addEventListener("mouseleave",()=>{clearTimeout(tm);jl.querySelectorAll("details.job[data-auto]").forEach(d=>{d.open=false;delete d.dataset.auto})});
+  jl.addEventListener("click",e=>{const sm=e.target.closest("summary");if(!sm)return;const d=sm.parentElement;if(d.dataset.auto){e.preventDefault();delete d.dataset.auto}});}
 const PANELS=["exp","proj","edu","cert","skills"];let curP=null,busy=false;
 function placeInd(){const b=document.querySelector('.ptabs [aria-selected=true]');const ind=document.querySelector(".pind");if(!b||!ind)return;const tb=b.parentElement;if(b.offsetLeft<tb.scrollLeft||b.offsetLeft+b.offsetWidth>tb.scrollLeft+tb.clientWidth)tb.scrollTo({left:b.offsetLeft-16,behavior:"smooth"});ind.style.width=b.offsetWidth+"px";ind.style.transform=`translateX(${b.offsetLeft}px)`;}
 function updPager(){const i=PANELS.indexOf(curP),t=T[document.documentElement.lang]||T.pt;const pv=document.querySelector(".pg-prev"),nx=document.querySelector(".pg-next");pv.hidden=i===0;nx.hidden=i===PANELS.length-1;pv.querySelector(".lbl").textContent=i>0?t[["nExp","nProj","nEdu","nCert","nSkills"][i-1]]:"";nx.querySelector(".lbl").textContent=i<PANELS.length-1?t[["nExp","nProj","nEdu","nCert","nSkills"][i+1]]:"";document.querySelector(".pg-count").textContent=String(i+1).padStart(2,"0")+" / "+String(PANELS.length).padStart(2,"0");}
