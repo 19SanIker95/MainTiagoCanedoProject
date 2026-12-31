@@ -22,7 +22,7 @@
    LAYOUT name and photo across the top, timeline full width beneath; phone stacks name, photo, timeline */
 :root{color-scheme:dark;--bg:#1a0f1f;--bg2:#24152b;--panel:#2c1b33;--line:#4a3552;--ink:#fff;--mute:#c9b8d4;--rose:#ff8fa3;--dusk:#8f7aa8}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--navh,58px) + 66px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:var(--rose)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:6px}
@@ -222,6 +222,39 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 @media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.sec-h,.contact{grid-template-columns:minmax(0,1fr)}.job summary{grid-template-columns:minmax(0,1fr) 44px}.job summary .when{grid-column:1/-1}.job summary .jh{grid-column:1}.jb{grid-template-columns:minmax(0,1fr)}.jb>div{grid-column:1}}
 @media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.photo{order:-1;width:120px}.links{display:none}.tl{--lw:112px}.row .lbl{font-size:13px}.ticks span:nth-child(even){display:none}.tk{padding-left:56px}.tk::before{left:18px}}
 @media(prefers-reduced-motion:reduce){.chev{transition:none}.pj.wip .st::before{animation:none}.pk{animation:none;left:auto;right:4px}html{scroll-behavior:auto}}
+/* section pages */
+.links a:not([href="#contact"]){display:none}
+#panels{position:relative;background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ptabs-wrap{position:sticky;top:var(--navh,58px);z-index:4;background:color-mix(in srgb,var(--bg2) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.ptabs{position:relative;display:flex;gap:4px;max-width:1240px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.ptabs::-webkit-scrollbar{display:none}
+.ptabs button{position:relative;z-index:1;flex:none;font:500 15px Inter,sans-serif;color:var(--mute);background:none;border:0;border-radius:999px;min-height:42px;padding:0 18px;cursor:pointer;transition:color .3s}
+.ptabs button[aria-selected=true]{color:#1a0f1f}
+.ptabs button:hover:not([aria-selected=true]){color:var(--ink)}
+.pind{position:absolute;top:0;left:0;height:42px;border-radius:999px;background:var(--rose);transition:transform .45s cubic-bezier(.65,0,.25,1),width .45s cubic-bezier(.65,0,.25,1);pointer-events:none}
+.panel{background:none!important;min-height:60vh}
+.panel[hidden]{display:none}
+.panel:focus{outline:none}
+.panel.in{animation:pin .55s cubic-bezier(.2,.7,.2,1) both}
+.panel.out{animation:pout .22s ease-in both}
+.panel.in.back{animation-name:pinb}.panel.out.back{animation-name:poutb}
+@keyframes pin{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}
+@keyframes pinb{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}
+@keyframes pout{to{opacity:0;transform:translateX(-32px)}}
+@keyframes poutb{to{opacity:0;transform:translateX(32px)}}
+.panel.in .sec-h,.panel.in .wrap>*:not(.sec-h){animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.panel.in .wrap>*:nth-child(2){animation-delay:.08s}.panel.in .wrap>*:nth-child(3){animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 max(5vw,16px) clamp(32px,4vw,56px)}
+.pager button{display:inline-flex;align-items:center;gap:8px;font:600 15px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;min-height:46px;padding:0 20px;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.pager button:hover{background:var(--rose);color:#1a0f1f;transform:translateY(-2px)}
+.pager button[hidden]{visibility:hidden;display:inline-flex}
+.pg-count{font:500 14px Inter,sans-serif;color:var(--mute);letter-spacing:.08em}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.on{opacity:1;transform:none}
+@media(max-width:560px){.pager .lbl{display:none}.pager button{padding:0 16px}}
+@media(prefers-reduced-motion:reduce){.panel.in,.panel.out,.panel.in .wrap>*{animation:none!important}.pind{transition:none}.reveal{opacity:1;transform:none;transition:none}}
+@media print{.ptabs-wrap,.pager{display:none}.panel[hidden]{display:block}}
 </style>
 </head>
 <body>
@@ -256,27 +289,29 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   </div>
 </div></header>
 
-<section class="band" id="exp"><div class="wrap">
+<main id="panels">
+<div class="ptabs-wrap"><div class="ptabs" role="tablist" aria-label="CV"><button type="button" role="tab" id="tab-exp" aria-controls="exp" data-p="exp" data-i="nExp"></button><button type="button" role="tab" id="tab-proj" aria-controls="proj" data-p="proj" data-i="nProj"></button><button type="button" role="tab" id="tab-edu" aria-controls="edu" data-p="edu" data-i="nEdu"></button><button type="button" role="tab" id="tab-cert" aria-controls="cert" data-p="cert" data-i="nCert"></button><button type="button" role="tab" id="tab-skills" aria-controls="skills" data-p="skills" data-i="nSkills"></button><span class="pind" aria-hidden="true"></span></div></div>
+<section class="band panel" id="exp" role="tabpanel" aria-labelledby="tab-exp" tabindex="-1"><div class="wrap">
   <div class="sec-h"><h2 data-i="nExp">Experiência</h2><p data-i="expIntro">Quatro anos em operações de TI: monitorização, gestão de incidentes segundo ITIL e transferências de dados críticas para clientes do setor financeiro.</p></div>
   <div id="jobs"></div>
 </div></section>
 
-<section class="band alt" id="proj"><div class="wrap">
+<section class="band panel" id="proj" role="tabpanel" aria-labelledby="tab-proj" tabindex="-1"><div class="wrap">
   <div class="sec-h"><h2 data-i="nProj">Projetos</h2><p data-i="projIntro">Projetos de AI em curso e espaço para o que vem a seguir.</p></div>
   <div id="projList"></div>
 </div></section>
 
-<section class="band" id="edu"><div class="wrap">
+<section class="band panel" id="edu" role="tabpanel" aria-labelledby="tab-edu" tabindex="-1"><div class="wrap">
   <div class="sec-h"><h2 data-i="nEdu">Formação</h2><p data-i="eduIntro">Da engenharia de software à cibersegurança.</p></div>
   <div class="edu" id="eduList"></div>
 </div></section>
 
-<section class="band alt" id="cert"><div class="wrap">
+<section class="band panel" id="cert" role="tabpanel" aria-labelledby="tab-cert" tabindex="-1"><div class="wrap">
   <div class="sec-h"><h2 data-i="nCert">Certificados e workshops</h2><p data-i="certIntro">Formação contínua em segurança ofensiva, cloud e proteção de dados.</p></div>
   <div class="certs" id="certList"></div>
 </div></section>
 
-<section class="band" id="skills"><div class="wrap">
+<section class="band panel" id="skills" role="tabpanel" aria-labelledby="tab-skills" tabindex="-1"><div class="wrap">
   <div class="sec-h"><h2 data-i="nSkills">Competências</h2><p></p></div>
   <div class="cols">
     <div class="card"><h3 data-i="hard">Competências técnicas</h3><div class="chips" id="hard"></div></div>
@@ -285,6 +320,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     <div class="card"><h3 data-i="langs">Línguas</h3><div id="langs"></div></div>
   </div>
 </div></section>
+<div class="pager wrap"><button type="button" class="pg-prev" data-go="-1"><span aria-hidden="true">←</span> <span class="lbl"></span></button><span class="pg-count" aria-hidden="true"></span><button type="button" class="pg-next" data-go="1"><span class="lbl"></span> <span aria-hidden="true">→</span></button></div>
+</main>
 
 <section class="band" id="contact"><div class="wrap contact">
   <div><h2 data-i="cTitle">Vamos conversar</h2><p class="role" data-i="cText">Disponível para conversar sobre operações de TI, middleware e cibersegurança.</p></div>
@@ -300,7 +337,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <script>
 {
 const T={
-pt:{nExp:"Experiência",nEdu:"Formação",nCert:"Certificados e workshops",nSkills:"Competências",nContact:"Contacto",
+pt:{pPrev:"Anterior",pNext:"Seguinte",nExp:"Experiência",nEdu:"Formação",nCert:"Certificados e workshops",nSkills:"Competências",nContact:"Contacto",
 role:"Especialista técnico em suporte de TI, operações de middleware e transferência gerida de ficheiros, com foco em cibersegurança.",
 status:"Atualmente na 7PRINCIPLES",loc:"Esmoriz, Aveiro, Portugal",lic:"Carta de condução B1",age:n=>n+" anos",tlTitle:"Percurso de 2015 até hoje",kWork:"Trabalho",kEdu:"Formação",kCert:"Certificados e workshops",
 expIntro:"Operações de TI desde 2020: monitorização, gestão de incidentes segundo ITIL e transferências de dados críticas para clientes do setor financeiro.",
@@ -310,7 +347,7 @@ cText:"Disponível para conversar sobre operações de TI, middleware e ciberseg
 ft:"Tempo inteiro",tools:"Ferramentas principais",verify:"Verificar credencial ↗",work:"Trabalho",study:"Formação",certs:"Certificados",
 mo:n=>n<12?n+(n==1?" mês":" meses"):(()=>{const y=Math.floor(n/12),m=n%12;return y+(y==1?" ano":" anos")+(m?" e "+m+(m==1?" mês":" meses"):"")})(),
 lv:{Native:"Nativo"},lang:{pt:"Português",en:"Inglês",es:"Espanhol"}},
-en:{nExp:"Experience",nEdu:"Education",nCert:"Certificates & workshops",nSkills:"Skills",nContact:"Contact",
+en:{pPrev:"Previous",pNext:"Next",nExp:"Experience",nEdu:"Education",nCert:"Certificates & workshops",nSkills:"Skills",nContact:"Contact",
 role:"Technical expert in IT support, middleware operations and managed file transfer, with a focus on cybersecurity.",
 status:"Currently at 7PRINCIPLES",loc:"Esmoriz, Aveiro, Portugal",lic:"Driving licence B1",age:n=>n+" years old",tlTitle:"Path from 2015 to today",kWork:"Work",kEdu:"Education",kCert:"Certificates & workshops",
 expIntro:"IT operations since 2020: monitoring, ITIL incident management and business-critical data transfers for financial-sector clients.",
@@ -320,7 +357,7 @@ cText:"Happy to talk about IT operations, middleware and cybersecurity.",email:"
 ft:"Full time",tools:"Main tools",verify:"Verify credential ↗",work:"Work",study:"Education",certs:"Certificates",
 mo:n=>{const y=Math.floor(n/12),m=n%12,p=(k,w)=>k+" "+w+(k==1?"":"s");return y?p(y,"yr")+(m?" "+p(m,"mo"):""):p(m,"month")},
 lv:{Native:"Native"},lang:{pt:"Portuguese",en:"English",es:"Spanish"}},
-de:{nExp:"Berufserfahrung",nEdu:"Ausbildung",nCert:"Zertifikate & Workshops",nSkills:"Kompetenzen",nContact:"Kontakt",
+de:{pPrev:"Zurück",pNext:"Weiter",nExp:"Berufserfahrung",nEdu:"Ausbildung",nCert:"Zertifikate & Workshops",nSkills:"Kompetenzen",nContact:"Kontakt",
 role:"Technischer Experte für IT-Support, Middleware-Betrieb und Managed File Transfer mit Schwerpunkt Cybersicherheit.",
 status:"Derzeit bei 7PRINCIPLES",loc:"Esmoriz, Aveiro, Portugal",lic:"Führerschein B1",age:n=>n+" Jahre",tlTitle:"Werdegang von 2015 bis heute",kWork:"Beruf",kEdu:"Ausbildung",kCert:"Zertifikate & Workshops",
 expIntro:"IT-Betrieb seit 2020: Monitoring, Incident Management nach ITIL und geschäftskritische Datentransfers für Kunden aus dem Finanzsektor.",
@@ -523,13 +560,33 @@ function render(L){
   $("soft").innerHTML=SOFT[L].map(x=>`<span class="chip">${esc(x)}</span>`).join("");
   $("hob").innerHTML=HOB[L].map(x=>`<span class="chip">${esc(x)}</span>`).join("");
   $("langs").innerHTML=LANGS.map(([k,lv,p])=>`<div class="lv"><b>${esc(t.lang[k])}</b><div class="meter"><i style="width:${p}%"></i></div><em>${esc(t.lv[lv]||lv)}</em></div>`).join("");
-  try{localStorage.setItem("lang",L)}catch(e){}
+  try{localStorage.setItem("lang",L)}catch(e){}if(typeof curP!=="undefined"&&curP){updPager();requestAnimationFrame(placeInd)}
 }
 
 let L0="pt";
 try{L0=localStorage.getItem("lang")||""}catch(e){L0=""}
 if(!T[L0]){const n=(navigator.language||"pt").slice(0,2).toLowerCase();L0=T[n]?n:"en"}
 document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>render(b.dataset.l)));
+const PANELS=["exp","proj","edu","cert","skills"];let curP=null,busy=false;
+function placeInd(){const b=document.querySelector('.ptabs [aria-selected=true]');const ind=document.querySelector(".pind");if(!b||!ind)return;const tb=b.parentElement;if(b.offsetLeft<tb.scrollLeft||b.offsetLeft+b.offsetWidth>tb.scrollLeft+tb.clientWidth)tb.scrollTo({left:b.offsetLeft-16,behavior:"smooth"});ind.style.width=b.offsetWidth+"px";ind.style.transform=`translateX(${b.offsetLeft}px)`;}
+function updPager(){const i=PANELS.indexOf(curP),t=T[document.documentElement.lang]||T.pt;const pv=document.querySelector(".pg-prev"),nx=document.querySelector(".pg-next");pv.hidden=i===0;nx.hidden=i===PANELS.length-1;pv.querySelector(".lbl").textContent=i>0?t[["nExp","nProj","nEdu","nCert","nSkills"][i-1]]:"";nx.querySelector(".lbl").textContent=i<PANELS.length-1?t[["nExp","nProj","nEdu","nCert","nSkills"][i+1]]:"";document.querySelector(".pg-count").textContent=String(i+1).padStart(2,"0")+" / "+String(PANELS.length).padStart(2,"0");}
+function showP(id,opts={}){if(!PANELS.includes(id)||busy)return;const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;const prev=curP?$(curP):null,next=$(id),back=curP&&PANELS.indexOf(id)<PANELS.indexOf(curP);
+  document.querySelectorAll(".ptabs [role=tab]").forEach(b=>{const on=b.dataset.p===id;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;document.querySelectorAll('.links a[href="#'+b.dataset.p+'"]').forEach(a=>on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"))});
+  curP=id;placeInd();updPager();if(!opts.init)history.replaceState(null,"","#"+id);
+  const enter=()=>{PANELS.forEach(p=>{if(p!==id)$(p).hidden=true});next.hidden=false;next.classList.remove("out","back");if(!reduce&&!opts.init){next.classList.toggle("back",!!back);next.classList.add("in");next.addEventListener("animationend",function f(e){if(e.target===next){next.classList.remove("in","back");next.removeEventListener("animationend",f)}})}
+    if(opts.scroll){const top=$("panels").getBoundingClientRect().top+scrollY-(document.querySelector("nav").offsetHeight);if(Math.abs(scrollY-top)>4)scrollTo({top,behavior:reduce?"auto":"smooth"})}if(opts.focus)next.focus({preventScroll:true});busy=false};
+  if(prev&&prev!==next&&!reduce&&!opts.init){busy=true;prev.classList.toggle("back",!!back);prev.classList.add("out");setTimeout(()=>{prev.classList.remove("out","back");enter()},200)}else enter();}
+document.querySelector(".ptabs").addEventListener("click",e=>{const b=e.target.closest("[role=tab]");if(b)showP(b.dataset.p,{scroll:true})});
+document.querySelector(".ptabs").addEventListener("keydown",e=>{const i=PANELS.indexOf(curP);let j=null;if(e.key==="ArrowRight")j=Math.min(i+1,PANELS.length-1);if(e.key==="ArrowLeft")j=Math.max(i-1,0);if(e.key==="Home")j=0;if(e.key==="End")j=PANELS.length-1;if(j!==null){e.preventDefault();showP(PANELS[j]);$("tab-"+PANELS[j]).focus()}});
+document.querySelector(".pager").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)showP(PANELS[PANELS.indexOf(curP)+ +b.dataset.go],{scroll:true,focus:true})});
+document.querySelectorAll('.links a').forEach(a=>{const id=a.getAttribute("href").slice(1);if(PANELS.includes(id))a.addEventListener("click",e=>{e.preventDefault();showP(id,{scroll:true})})});
+addEventListener("hashchange",()=>{const id=location.hash.slice(1);if(PANELS.includes(id))showP(id,{scroll:true})});
+{let sx=0,sy=0;const pn=$("panels");pn.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});pn.addEventListener("touchend",e=>{if(e.target.closest(".ptabs,.pf"))return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>80&&Math.abs(dy)<50){const i=PANELS.indexOf(curP)+(dx<0?1:-1);if(i>=0&&i<PANELS.length)showP(PANELS[i],{scroll:true})}},{passive:true})}
+const setNavH=()=>document.documentElement.style.setProperty("--navh",document.querySelector("nav").offsetHeight+"px");setNavH();addEventListener("resize",()=>{setNavH();placeInd()});
+document.fonts&&document.fonts.ready.then(placeInd);
+{const h=location.hash.slice(1);showP(PANELS.includes(h)?h:"exp",{init:true});if(PANELS.includes(h)){if("scrollRestoration" in history)history.scrollRestoration="manual";const go=()=>scrollTo({top:$("panels").getBoundingClientRect().top+scrollY-document.querySelector("nav").offsetHeight,behavior:"auto"});requestAnimationFrame(go);addEventListener("load",go)}}
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll("#contact .wrap>*,.tl").forEach(el=>{el.classList.add("reveal");io.observe(el)})}
+
 function applyF(f){const pl=$("projList");pl.dataset.f=f;pl.querySelectorAll(".pf button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));pl.querySelectorAll(".pc").forEach(c=>{c.hidden=!(f==="all"||c.dataset.cat===f||c.dataset.cat==="soon")});pl.querySelector(".pg").classList.toggle("filtered",f!=="all")}
 $("projList").addEventListener("click",e=>{const fb=e.target.closest(".pf button");if(fb){applyF(fb.dataset.f);return}const c=e.target.closest(".pc:not(.soon)");if(c&&matchMedia("(hover:none)").matches&&!c.classList.contains("x")&&!e.target.closest(".go")){e.preventDefault();document.querySelectorAll("#projList .pc.x").forEach(o=>o.classList.remove("x"));c.classList.add("x")}});
 $("yr").textContent=now.getFullYear();
