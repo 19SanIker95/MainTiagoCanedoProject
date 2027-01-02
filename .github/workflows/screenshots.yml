@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["tools/shots.js", ".github/workflows/screenshots.yml"]
+    paths: ["index.html", "tools/shots.js", ".github/workflows/screenshots.yml"]
 permissions:
   contents: write
 jobs:
